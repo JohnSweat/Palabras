@@ -4,70 +4,163 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Palabras – Spanisch-Dungeon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,500;0,700;0,800;1,500&family=Alegreya+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#1a1820;--panel:#24212c;--panel2:#2e2a38;--txt:#ece7dc;--mute:#9a94a6;--gold:#e8b64c;--red:#e0605a;--green:#68c08a;--blue:#70a9e0;--line:#3b3647}
+/* Palabras – Gestaltung
+   Idee: Wörter sind Lotería-Karten (mexikanisches Bildkartenspiel).
+   Spanisch steht immer in der Serifenschrift (Alegreya), Deutsch und Bedienung in der Sans (Alegreya Sans).
+   Farben: Nachtblau (Dungeon), Rosa mexicano (aktive Auswahl, Hauptaktion), Cempasúchil-Gelb (Gold), Talavera-Blau (Kartenrücken). */
+:root{
+  --noche:#151C40; --noche2:#1E2756; --noche3:#28326B; --linea:#35418A;
+  --rosa:#E4007C; --rosa-d:#B30062; --oro:#F5A623; --azulejo:#2D4BA0;
+  --papel:#F3ECDC; --tinta:#231F1A; --nopal:#3FA66A; --chile:#E5483D;
+  --txt:#EEF0FA; --mute:#A6ADD3;
+  --serif:"Alegreya",Georgia,"Times New Roman",serif;
+  --sans:"Alegreya Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-#app{max-width:720px;margin:0 auto;padding:0 14px 90px}
-button{font:inherit;color:var(--txt);background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer;min-height:44px}
-button:hover:not(:disabled){border-color:var(--gold)}
-button:disabled{opacity:.45;cursor:default}
-button.primary{background:#6b4a17;border-color:var(--gold);font-weight:600}
-button.ico{padding:6px 8px;min-height:38px;background:transparent;border-color:transparent;font-size:1.15em}
-input,textarea{font:inherit;color:var(--txt);background:#14121a;border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
-textarea{min-height:90px;font-size:12px}
-h2{margin:.3em 0}h3{margin:1.4em 0 .5em;color:var(--gold);font-size:1rem;text-transform:uppercase;letter-spacing:.06em}
-small,.small{font-size:.85em}.mute{color:var(--mute)}.center{text-align:center}.ok{color:var(--green)}.bad{color:var(--red)}
-table{border-collapse:collapse;margin:.5em 0}td,th{border:1px solid var(--line);padding:4px 10px;text-align:left}
-header.bar{display:flex;gap:8px;align-items:center;justify-content:space-between;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:5;border-bottom:1px solid var(--line);margin-bottom:12px}
-header .title{cursor:pointer;white-space:nowrap}
-header .stats{display:flex;gap:10px;font-size:.92em;white-space:nowrap;justify-content:center}
-header .icons{display:flex;white-space:nowrap}
-@media (max-width:440px){header .title b{display:none}header .stats{gap:7px;font-size:.84em}header button.ico{padding:4px 4px;font-size:1em}}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0}
-.card.warn{border-color:var(--gold)}
-.hero{text-align:center;padding:6px 0}.big{font-size:2.2em;line-height:1.2}.bigimg{font-size:3.6em;line-height:1.1;text-align:center}
-.actions{display:grid;gap:10px;margin:12px 0}.actions button{font-size:1.05em;padding:14px}
-.badge{background:var(--red);color:#fff;border-radius:99px;padding:1px 8px;font-size:.8em;margin-left:6px}
-.hint{background:#2a2433;border-left:3px solid var(--gold);padding:8px 12px;border-radius:6px}
-.grid{display:grid;gap:10px}
-.bld{display:flex;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;opacity:.8}
-.bld.own{opacity:1;border-color:#5a4a2a}.bld .be{font-size:2.2em}.bld p{margin:.25em 0}
-.tabs{display:flex;gap:8px;margin-bottom:10px}.tabs button.on{border-color:var(--gold);background:#3a3020}
-.wrow{display:flex;align-items:center;gap:10px;padding:8px 6px;border-bottom:1px solid var(--line);cursor:pointer}
-.wrow .wi{font-size:1.5em;width:1.8em;text-align:center}.wrow .wt{flex:1}.wrow.locked{opacity:.4;cursor:default}
-.stars{color:var(--gold);letter-spacing:1px;white-space:nowrap}.due{color:var(--red);font-size:.8em;margin-left:4px}
-.w{border-bottom:1px dotted var(--mute);cursor:help}.w.nog{border-bottom:none;cursor:default}
-.path{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:2px;margin:4px 0}
-.node{width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;background:var(--panel);border:1px solid var(--line);font-size:.95em}
-.node.done{opacity:.35}.node.cur{border:2px solid var(--gold);background:#3a3020}.dash{color:var(--line)}
-.enemy{text-align:center;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px}
-.enemy .me,.npc .me{font-size:3.4em;line-height:1.15}
-.hp{height:10px;background:#120f16;border-radius:6px;overflow:hidden;margin:8px auto 0;max-width:260px}.hp>i{display:block;height:100%;background:var(--red);transition:width .3s}
-.hpme>i{background:var(--green)}
-.prompt{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0;text-align:center}
-.prompt .es{font-size:1.7em;font-weight:600;color:var(--gold)}
-.opts{display:grid;gap:8px;grid-template-columns:1fr 1fr}.opts button{min-height:52px}
-.choice{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px;margin:6px 0}.choice div{flex:1}
-.acc{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.acc button{min-height:38px;padding:4px 12px}
-.fb{border-radius:14px;padding:12px 14px;margin:10px 0}.fb.good{background:#1f3a2a;border:1px solid var(--green)}.fb.wrong{background:#3d1f22;border:1px solid var(--red)}
-.fb p{margin:.3em 0}
-.tiles,.answer{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0;min-height:48px;align-items:center}
-.answer{border:1px dashed var(--line);border-radius:12px;padding:8px}
-.tile{min-height:40px;padding:6px 12px}.tile.on{border-color:var(--gold)}.tile.used{visibility:hidden}
-.lcard{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;text-align:center}
-.lcard .es{font-size:2em;font-weight:700;color:var(--gold);margin:.2em 0}.lcard .de{font-size:1.2em;margin:.4em 0}
-.ex{background:#1d1a24;border-radius:10px;padding:8px 12px;margin:12px 0}.ex p{margin:.2em 0}
-.note{font-size:.92em;color:#d9cfb8}
+html,body{margin:0;background:var(--noche);color:var(--txt);font:17px/1.5 var(--sans)}
+#app{max-width:760px;margin:0 auto;padding:0 16px 96px}
+button{font:inherit;color:inherit;background:var(--noche2);border:2px solid var(--linea);border-radius:12px;padding:10px 14px;cursor:pointer;min-height:46px}
+button:hover:not(:disabled){border-color:var(--mute)}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,input:focus-visible,textarea:focus-visible,.lot:focus-visible{outline:3px solid var(--oro);outline-offset:2px}
+.primary{background:var(--rosa);border-color:var(--rosa);color:#fff;font-weight:700}
+.primary:hover:not(:disabled){background:var(--rosa-d);border-color:var(--rosa-d)}
+.wide{width:100%}
+input,textarea{font:inherit;color:var(--txt);background:#0F1533;border:2px solid var(--linea);border-radius:12px;padding:10px 12px;width:100%}
+textarea{min-height:88px;font-size:12px}
+p{margin:.4em 0}
+.es{font-family:var(--serif)}
+.mute{color:var(--mute)}.small{font-size:.86em}.center{text-align:center}.ok{color:var(--nopal);font-weight:700}
+h1{font:800 2em/1.1 var(--serif);margin:.15em 0 .25em}
+h2{font:700 1.3em/1.2 var(--serif);margin:1.4em 0 .5em}
+table{border-collapse:collapse;margin:.5em 0}td,th{border:1px solid #c9b98f;padding:4px 10px;text-align:left}
+
+/* Kopfzeile + Hauptmenü */
+.top{position:sticky;top:0;z-index:5;background:var(--noche);padding:10px 0 0}
+.toprow{display:flex;align-items:center;gap:8px;min-height:44px}
+.brand{font:800 1.35em var(--serif);letter-spacing:.01em}
+.back{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;background:var(--noche2);border:2px solid var(--linea);border-radius:99px;padding:6px 16px 6px 12px;min-height:42px;font-weight:700;margin-bottom:6px}
+.stats{flex:1;display:flex;justify-content:center;gap:12px;white-space:nowrap;font-weight:700;font-size:.95em}
+.icons{display:flex}.ico{background:transparent;border:0;padding:6px 7px;min-height:40px;font-size:1.1em;border-radius:10px}
+.nav{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:10px 0 14px;border-bottom:2px solid var(--linea)}
+.nav button{display:flex;align-items:center;justify-content:center;gap:8px;font-weight:800;font-size:1.02em;padding:10px 6px;position:relative}
+.nav .ni{font-size:1.3em}
+.nav button.on{background:var(--rosa);border-color:var(--rosa);color:#fff}
+.nav .dot{position:absolute;top:6px;right:8px;width:9px;height:9px;border-radius:50%;background:var(--oro)}
+@media (max-width:460px){.nav button{flex-direction:column;gap:0;font-size:.92em}.stats{gap:8px;font-size:.88em}.brand{font-size:1.15em}}
+main{padding-top:14px}
+
+/* Lotería-Karten */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:12px}
+.lot{position:relative;display:flex;flex-direction:column;aspect-ratio:3/4;background:var(--papel);color:var(--tinta);border:3px solid var(--tinta);border-radius:7px;box-shadow:inset 0 0 0 3px var(--papel),inset 0 0 0 5px var(--tinta);padding:6px;cursor:pointer;font-size:1em;min-height:0;text-align:center}
+.lot .ln{position:absolute;top:7px;left:10px;font:700 .8em var(--serif)}
+.lot .lp{flex:1;display:flex;align-items:center;justify-content:center;font-size:2.3em;line-height:1}
+.lot .lname{font:700 .98em/1.1 var(--serif);border-top:2px solid var(--tinta);padding:5px 2px 3px;overflow-wrap:anywhere}
+.lot .pips{display:flex;gap:3px;justify-content:center;padding:2px 0 3px}
+.pip{width:7px;height:7px;border-radius:50%;border:1.5px solid var(--tinta)}.pip.on{background:var(--rosa);border-color:var(--rosa)}
+.lot.due::after{content:"";position:absolute;top:8px;right:9px;width:11px;height:11px;border-radius:50%;background:var(--chile);box-shadow:0 0 0 2px var(--papel)}
+.lot.back{cursor:default;background:radial-gradient(circle,var(--azulejo) 26%,transparent 27%) 0 0/22px 22px,radial-gradient(circle,var(--oro) 13%,transparent 14%) 11px 11px/22px 22px,var(--papel)}
+.lot.big{width:min(250px,68vw);margin:0 auto;font-size:1.75em;cursor:default;animation:flip .38s ease-out}
+.lot.big .lp{font-size:2.6em}
+@keyframes flip{from{transform:perspective(600px) rotateY(80deg);opacity:.2}to{transform:none;opacity:1}}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:.86em;color:var(--mute);margin:6px 0 4px;align-items:center}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+
+/* Dorf */
+.hero{padding:8px 0 4px}
+.hero .sub{color:var(--mute);margin-top:0}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.mt{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:16px;border-radius:18px;min-height:128px}
+.mt .mi{font-size:2.1em;line-height:1.1;margin-bottom:6px}.mt b{font-size:1.15em}
+.mt span{font-size:.9em;opacity:.85}
+.hint{background:var(--noche2);border-left:4px solid var(--oro);padding:10px 14px;border-radius:0 10px 10px 0;margin:10px 0}
+.blds{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bld{display:flex;flex-direction:column;gap:4px;background:var(--noche2);border:2px solid var(--linea);border-radius:16px;padding:14px}
+.bld.locked{border-style:dashed;background:transparent}
+.bld .be{font-size:1.9em;line-height:1}.bld .bn{font:700 1.15em var(--serif)}
+.bld .act{margin-top:auto;padding-top:8px}
+.bld .act button{width:100%;min-height:42px;padding:8px}
+@media (max-width:460px){.blds{grid-template-columns:1fr}.bld{flex-direction:row;flex-wrap:wrap;align-items:center;gap:4px 12px}.bld .act{width:100%}}
+
+/* Tabs */
+.seg{display:inline-flex;background:var(--noche2);border:2px solid var(--linea);border-radius:99px;padding:3px;margin:4px 0 14px}
+.seg button{border:0;border-radius:99px;min-height:38px;padding:6px 18px;background:transparent;font-weight:700}
+.seg button.on{background:var(--txt);color:var(--noche)}
+.rows{display:grid;gap:10px}
+.srow{display:flex;align-items:center;gap:12px;background:var(--noche2);border:2px solid var(--linea);border-radius:14px;padding:12px 14px;text-align:left;width:100%}
+.srow .si{font-size:1.5em}.srow .st{flex:1}.srow b{font:700 1.08em var(--serif)}
+.srow.locked{opacity:.45;cursor:default;border-style:dashed;background:transparent}
+.chip{border-radius:99px;padding:2px 10px;font-size:.8em;font-weight:700;white-space:nowrap}
+.chip.new{background:var(--rosa);color:#fff}.chip.done{background:transparent;color:var(--nopal);border:2px solid var(--nopal)}
+
+/* Lernen */
+.learn-de{font-size:1.3em;font-weight:700;margin:14px 0 2px}
+.ex{background:var(--noche2);border-radius:12px;padding:10px 14px;margin:12px 0}
+.ex .es{font-size:1.15em}
+.note{color:#E8DDBE;font-size:.95em}
+.counter{color:var(--mute);font-weight:700}
+
+/* Dungeon */
+.runbar{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.hpbox{flex:1;min-width:0}.hpbox .small{font-weight:700}
+.hp{height:10px;background:#0E1430;border-radius:6px;overflow:hidden;margin-top:4px}.hp>i{display:block;height:100%;background:var(--chile);transition:width .3s}
+.hp.me>i{background:var(--nopal)}
+.runbar button{min-height:40px;padding:6px 12px;font-size:.92em}
+.path{display:flex;align-items:center;gap:4px;margin:4px 0 2px}
+.node{flex:1;height:34px;display:flex;align-items:center;justify-content:center;border-radius:8px;background:var(--noche2);font-size:.95em}
+.node.done{opacity:.3}.node.cur{background:var(--rosa)}
+.where{color:var(--mute);font-size:.86em;margin-bottom:10px}
+.enemy{text-align:center;padding:10px 0 4px}
+.enemy .me{font-size:3.6em;line-height:1.1}.enemy .en{font:700 1.2em var(--serif)}
+.enemy .hp{max-width:240px;margin:8px auto 0}
+.boss-tag{background:var(--chile);color:#fff;border-radius:6px;padding:1px 8px;font-size:.75em;font-weight:800;margin-left:6px;vertical-align:2px}
+.prompt{background:var(--noche2);border-radius:16px;padding:16px;margin:12px 0;text-align:center}
+.prompt .big-es{font:700 1.8em/1.2 var(--serif);color:var(--oro);margin:4px 0}
+.prompt .pic{font-size:3.2em;line-height:1.1}
+.opts{display:grid;gap:10px;grid-template-columns:1fr 1fr}.opts button{min-height:56px}
+.opts.es button{font-family:var(--serif);font-size:1.1em;font-weight:700}
+.spell{min-height:84px!important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.spell b{font-size:1.1em}.spell span{font-size:.82em;opacity:.85}
+.acc{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.acc button{min-height:40px;padding:4px 12px;font-family:var(--serif);font-weight:700}
 .row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px}
-.speech{background:#f1ead8;color:#2a2430;border-radius:14px;padding:10px 14px;position:relative;margin:10px 0}
-.speech p{margin:.3em 0;font-size:1.1em}.speech .w{border-bottom-color:#8a7f6a}.speech button{position:absolute;right:6px;top:6px;color:#2a2430}
-.trans{background:var(--panel);border-radius:10px;padding:8px 12px;margin:8px 0}.trans p{margin:.2em 0}
-.scroll{background:#efe4c8;color:#2b2418;border-radius:12px;padding:14px 16px}.scroll td,.scroll th{border-color:#b9a77f}
-.scroll .w{border-bottom-color:#8a7f6a}
+.fb{border-radius:12px;padding:12px 14px;margin:12px 0;background:var(--noche2);border-left:5px solid var(--nopal)}
+.fb.wrong{border-left-color:var(--chile)}.fb p{margin:.25em 0}.fb b.es{color:var(--oro)}
+.tiles,.answer{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;min-height:52px;align-items:center}
+.answer{border:2px dashed var(--linea);border-radius:12px;padding:8px}
+.tile{min-height:42px;padding:6px 14px;font-family:var(--serif);font-weight:700;font-size:1.08em}
+.tile.on{background:var(--papel);color:var(--tinta);border-color:var(--papel)}.tile.used{visibility:hidden}
+.speech{background:var(--papel);color:var(--tinta);border-radius:16px;padding:12px 44px 12px 16px;position:relative;margin:12px 0}
+.speech p{font:500 1.15em/1.4 var(--serif);margin:.2em 0}.speech .ico{position:absolute;right:6px;top:6px}
+.choice{display:flex;align-items:center;gap:10px;background:var(--noche2);border-radius:12px;padding:10px 12px;margin:8px 0}
+.choice div{flex:1;font:700 1.08em var(--serif)}
+.trans{color:var(--mute);margin:8px 0}
+.npc{text-align:center;padding-top:6px}.npc .me{font-size:3.4em;line-height:1.1}.npc b{font:700 1.15em var(--serif)}
+.door{font-size:3.2em;text-align:center;line-height:1.1;padding-top:6px}
+.lobby .legendrooms{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin:12px 0;align-items:center}
+.lobby .legendrooms span:nth-child(odd){font-size:1.3em;text-align:center}
+.endbox{text-align:center;padding:20px 0}.endbox .pic{font-size:4em}
+
+/* Tippbare spanische Wörter */
+.w{border-bottom:1.5px dotted currentColor;cursor:help}.w.nog{border-bottom:none;cursor:default}
+
+/* Schriftrolle */
+.scroll{background:var(--papel);color:var(--tinta);border-radius:14px;padding:16px 18px}
+.scroll i{font-family:var(--serif);font-style:normal;font-weight:700}
+.scroll .exs p{font:500 1.15em var(--serif)}
+
+.box{background:var(--noche2);border-radius:16px;padding:16px;margin:12px 0}
+.box h2{margin-top:0}
+
 .shake{animation:sh .35s}@keyframes sh{20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
-#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#0e0c12;border:1px solid var(--gold);color:var(--txt);padding:10px 16px;border-radius:12px;max-width:92vw;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}
-#toast.on{opacity:1}
+@media (prefers-reduced-motion:reduce){.lot.big,.shake{animation:none}.hp>i{transition:none}}
+
+#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--papel);color:var(--tinta);padding:10px 16px;border-radius:12px;max-width:92vw;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20;box-shadow:0 6px 24px rgba(0,0,0,.35)}
+#toast.on{opacity:1}#toast b{font-family:var(--serif)}
+
 /* Chef-Knopf */
 #boss{display:none;position:fixed;inset:0;background:#fff;color:#222;z-index:100;font:13px Calibri,Arial,sans-serif;overflow:auto}
 #boss.on{display:block}
@@ -79,7 +172,7 @@ header .icons{display:flex;white-space:nowrap}
 </head>
 <body>
 <div id="app"></div>
-<div id="toast"></div>
+<div id="toast" role="status"></div>
 <div id="boss"></div>
 <script src="content.js"></script>
 <script>
@@ -90,7 +183,7 @@ const app = document.getElementById('app');
 if (!C) { app.innerHTML = '<p>content.js wurde nicht gefunden. Beide Dateien müssen im selben Ordner liegen.</p>'; return; }
 
 // ---------- Daten-Indizes ----------
-const WORDS = C.words, W = {}; WORDS.forEach(w => W[w.id] = w);
+const WORDS = C.words, W = {}; WORDS.forEach((w, i) => { W[w.id] = w; w.no = i + 1; });
 const GROUPS = C.groups, G = {}; GROUPS.forEach(g => G[g.id] = g);
 const SC = {}; C.scrolls.forEach(s => SC[s.id] = s);
 const DLG = {}; C.dialogs.forEach(d => DLG[d.id] = d);
@@ -108,6 +201,8 @@ const deacc = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '');
 const norm = s => String(s).toLowerCase().replace(/[¡!¿?.,;:"«»()]/g, ' ').replace(/\s+/g, ' ').trim();
 const wEs = w => (w.art ? w.art + ' ' : '') + w.es + (w.fem ? ' / ' + w.fem : '');
 const wSay = w => (w.art ? w.art + ' ' : '') + w.es;
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+const akk = s => s.replace(/^Der /, 'den ').replace(/^Die /, 'die ').replace(/^Das /, 'das ');
 
 // ---------- Speicherstand ----------
 function fresh() {
@@ -117,7 +212,7 @@ function fresh() {
 function load() { try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.v === 1) return Object.assign(fresh(), s); } catch (e) {} return fresh(); }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 let S = load();
-const UI = { tab: 'words', learn: null, scroll: null, autoSay: null, resetAsk: false };
+const UI = { tab: 'words', learn: null, scroll: null, autoSay: null, resetAsk: false, prev: 'village' };
 
 // ---------- Wörterbuch für Antipp-Übersetzungen ----------
 const DICT = {};
@@ -127,10 +222,10 @@ Object.entries(C.glossary).forEach(([k, v]) => addD(k, v));
 Object.keys(DICT).forEach(k => { const d = deacc(k); if (!DICT[d]) DICT[d] = DICT[k]; });
 const gloss = t => { const k = norm(t); return DICT[k] || DICT[deacc(k)] || null; };
 function esText(s) {
-  return String(s).split(/(\s+)/).map(tok => {
+  return '<span class="es">' + String(s).split(/(\s+)/).map(tok => {
     if (!tok.trim()) return tok;
     return `<span class="w${gloss(tok) ? '' : ' nog'}" data-w="${esc(tok)}">${esc(tok)}</span>`;
-  }).join('');
+  }).join('') + '</span>';
 }
 
 // ---------- Sprachausgabe (im Browser eingebaut) ----------
@@ -161,21 +256,20 @@ const owned = g => !!S.buildings[g];
 const available = () => WORDS.filter(w => owned(w.group));
 const learned = () => WORDS.filter(w => S.words[w.id]);
 const unlearned = () => available().filter(w => !S.words[w.id]);
-const dueCount = () => learned().filter(w => S.words[w.id].due <= Date.now()).length;
+const isDue = id => S.words[id] && S.words[id].due <= Date.now();
+const dueCount = () => learned().filter(w => isDue(w.id)).length;
 const floor = () => GROUPS.filter(g => owned(g.id)).length;
 function grade(id, ok) {
   const st = S.words[id]; if (!st) return;
   if (ok) { st.box = Math.min(MAXBOX, st.box + 1); st.right++; } else { st.box = 1; st.wrong++; }
   st.due = Date.now() + SRS[st.box];
 }
-function stars(id) { const b = S.words[id] ? S.words[id].box : 0; return '★'.repeat(Math.max(0, b - 1)) + '☆'.repeat(MAXBOX - 1 - Math.max(0, b - 1)); }
 function pickWord(exclude) {
   const L = learned().filter(w => !exclude.includes(w.id));
   const pool = L.length ? L : learned();
   const now = Date.now();
   const due = pool.filter(w => S.words[w.id].due <= now).sort((a, b) => S.words[a.id].due - S.words[b.id].due);
   if (due.length && Math.random() < 0.75) return pick(due.slice(0, 3));
-  // sonst gewichtet: schwache Wörter (niedrige Box) kommen öfter
   const weighted = []; pool.forEach(w => { for (let i = 0; i < MAXBOX + 1 - S.words[w.id].box; i++) weighted.push(w); });
   return pick(weighted.length ? weighted : pool);
 }
@@ -201,11 +295,11 @@ function evalTyped(input, w) {
   const loose = exact || forms.some(f => deacc(f) === deacc(word));
   if (!loose) return { ok: false };
   const notes = []; let dmg = 3;
-  if (!exact) notes.push('Achte auf die Akzente: <b>' + esc(wEs(w)) + '</b>');
+  if (!exact) notes.push('Achte auf die Akzente: <b class="es">' + esc(wEs(w)) + '</b>');
   if (w.art) {
     const artOk = art === w.art || (art === 'un' && w.art === 'el') || (art === 'una' && w.art === 'la');
-    if (!art) { dmg = 2; notes.push('Mit Artikel wäre es ein kritischer Treffer gewesen: <b>' + esc(w.art + ' ' + w.es) + '</b>'); }
-    else if (!artOk) { dmg = 1; notes.push('Falscher Artikel – richtig: <b>' + esc(w.art + ' ' + w.es) + '</b>'); }
+    if (!art) { dmg = 2; notes.push('Mit Artikel wäre es ein kritischer Treffer gewesen: <b class="es">' + esc(w.art + ' ' + w.es) + '</b>'); }
+    else if (!artOk) { dmg = 1; notes.push('Falscher Artikel. Richtig ist <b class="es">' + esc(w.art + ' ' + w.es) + '</b>'); }
   }
   if (!exact && dmg > 1) dmg -= 1;
   return { ok: true, dmg, notes };
@@ -213,37 +307,37 @@ function evalTyped(input, w) {
 
 // ---------- Rätsel-Generatoren (je Schriftrolle) ----------
 function nounsAvail() { const L = learned().filter(w => w.art); return L.length >= 4 ? L : available().filter(w => w.art); }
-function choiceQ(prompt, options, answer, explain, say) { return { kind: 'choice', prompt, options: shuffle([...new Set(options)]), answer, explain, say }; }
+function choiceQ(prompt, options, answer, explain, say) { return { kind: 'choice', prompt, options: shuffle([...new Set(options)]), answer, explain, say, esOpts: true }; }
 function genArticle() {
   const w = pick(nounsAvail());
-  return choiceQ(`Welcher Artikel passt?<div class="es">___ ${esc(w.es)}</div><span class="mute">(${esc(w.de)})</span>`,
-    ['el', 'la'], w.art, (w.note && /el |la /.test(w.note) ? w.note + ' ' : '') + `Richtig: <b>${esc(w.art + ' ' + w.es)}</b>`, w.art + ' ' + w.es);
+  return choiceQ(`Welcher Artikel passt?<div class="big-es">___ ${esc(w.es)}</div><span class="mute">${esc(w.de)}</span>`,
+    ['el', 'la'], w.art, (w.note && /el |la /.test(w.note) ? esc(w.note) + ' ' : '') + `Richtig: <b class="es">${esc(w.art + ' ' + w.es)}</b>`, w.art + ' ' + w.es);
 }
 function genPlural() {
   const w = pick(nounsAvail().filter(x => x.pl));
   const ap = w.g === 'm' ? 'los' : 'las', other = w.g === 'm' ? 'las' : 'los';
   const wrongEnd = w.pl.endsWith('es') ? w.es + 's' : w.es + 'es';
   const ans = ap + ' ' + w.pl;
-  return choiceQ(`Wie lautet der Plural?<div class="es">${esc(w.art + ' ' + w.es)}</div>`, [ans, other + ' ' + w.pl, ap + ' ' + wrongEnd], ans,
-    `${w.g === 'm' ? 'el → los' : 'la → las'}; ${/[aeiouáéíóú]$/.test(w.es) ? 'Vokal am Ende → +s' : (w.es.endsWith('z') ? 'z → c + es' : 'Konsonant am Ende → +es')}. Richtig: <b>${esc(ans)}</b>`, ans);
+  return choiceQ(`Wie lautet der Plural?<div class="big-es">${esc(w.art + ' ' + w.es)}</div>`, [ans, other + ' ' + w.pl, ap + ' ' + wrongEnd], ans,
+    `${w.g === 'm' ? 'el wird zu los' : 'la wird zu las'}; ${/[aeiouáéíóú]$/.test(w.es) ? 'Vokal am Ende, also +s' : (w.es.endsWith('z') ? 'z wird zu c, dazu +es' : 'Konsonant am Ende, also +es')}. Richtig: <b class="es">${esc(ans)}</b>`, ans);
 }
 function genAdj() {
   const adjs = WORDS.filter(w => w.type === 'adj' && w.fem && owned(w.group));
   const a = pick(adjs), w = pick(nounsAvail().filter(x => !x.noAdj));
   const ans = w.g === 'm' ? a.es : a.fem;
-  return choiceQ(`Welche Form passt?<div class="es">${esc(w.art + ' ' + w.es)} ___</div><span class="mute">(${esc(a.de)})</span>`, [a.es, a.fem], ans,
-    `<i>${esc(w.es)}</i> ist ${w.g === 'm' ? 'männlich' : 'weiblich'} → <b>${esc(w.art + ' ' + w.es + ' ' + ans)}</b>`, w.art + ' ' + w.es + ' ' + ans);
+  return choiceQ(`Welche Form passt?<div class="big-es">${esc(w.art + ' ' + w.es)} ___</div><span class="mute">${esc(a.de)}</span>`, [a.es, a.fem], ans,
+    `<i>${esc(w.es)}</i> ist ${w.g === 'm' ? 'männlich' : 'weiblich'}: <b class="es">${esc(w.art + ' ' + w.es + ' ' + ans)}</b>`, w.art + ' ' + w.es + ' ' + ans);
 }
 function genConj(verb) {
   const v = C.verbs[verb], [pron, form] = pick(v.forms);
   const opts = [form, ...shuffle(v.forms.map(f => f[1]).filter(f => f !== form)).slice(0, 3)];
-  return choiceQ(`Konjugiere <b>${verb}</b> <span class="mute">(${esc(v.de)})</span><div class="es">${esc(pron)} ___</div>`, opts, form,
-    `Richtig: <b>${esc(pron.split(' / ')[0] + ' ' + form)}</b>`, pron.split(' / ')[0] + ' ' + form);
+  return choiceQ(`Konjugiere <b class="es">${verb}</b> <span class="mute">(${esc(v.de)})</span><div class="big-es">${esc(pron)} ___</div>`, opts, form,
+    `Richtig: <b class="es">${esc(pron.split(' / ')[0] + ' ' + form)}</b>`, pron.split(' / ')[0] + ' ' + form);
 }
 function genSerEstar() {
   const s = pick(C.serEstar);
-  return choiceQ(`ser oder estar?<div class="es">${esc(s.s)}</div><span class="mute">${esc(s.de)}</span>`, [s.a, s.b], s.a,
-    `${esc(s.why)}: <b>${esc(s.s.replace('___', s.a))}</b>`, s.s.replace('___', s.a));
+  return choiceQ(`ser oder estar?<div class="big-es">${esc(s.s)}</div><span class="mute">${esc(s.de)}</span>`, [s.a, s.b], s.a,
+    `${esc(s.why)}: <b class="es">${esc(s.s.replace('___', s.a))}</b>`, s.s.replace('___', s.a));
 }
 function genOrder(scroll) {
   const s = pick(C.sentences.filter(x => x.scroll === scroll)), ans = s.es.split(' ');
@@ -297,188 +391,224 @@ function bossQ() {
 function hurt(n) { S.hp = Math.max(0, S.hp - n); }
 function atk() { return S.run.room.type === 'boss' ? 2 : (S.run.floor >= 3 ? 2 : 1); }
 
-// ---------- Bildschirme ----------
+// ---------- Bausteine ----------
+const TABOF = { village: 'village', book: 'book', scroll: 'book', learn: 'book', dungeon: 'dungeon', settings: null };
+const BACK = { scroll: ['book', 'Zauberbuch'], learn: ['book', 'Zauberbuch'], settings: [null, 'Zurück'] };
 function header() {
-  const runOro = S.run ? ` <small class="mute">(+${S.run.oro})</small>` : '';
-  return `<header class="bar"><div class="title" onclick="A.go('village')">🗝️ <b>Palabras</b></div>
+  const tab = TABOF[S.screen];
+  const left = `<span class="brand es">Palabras</span>`;
+  const runOro = S.run && S.run.oro ? ` <span class="mute">+${S.run.oro}</span>` : '';
+  const nav = [['village', '🏘️', 'Dorf'], ['book', '📖', 'Zauberbuch'], ['dungeon', '⚔️', 'Dungeon']].map(([id, ic, label]) => {
+    const dot = (id === 'dungeon' && S.run) || (id === 'book' && unlearned().length && learned().length < 5) ? '<span class="dot" title="Hier geht es weiter"></span>' : '';
+    return `<button class="${tab === id ? 'on' : ''}" ${tab === id ? 'aria-current="page"' : ''} onclick="A.go('${id}')"><span class="ni">${ic}</span>${label}${dot}</button>`;
+  }).join('');
+  return `<div class="top"><div class="toprow">${left}
 <div class="stats"><span title="Gold">🪙 ${S.oro}${runOro}</span><span title="Leben">❤️ ${S.hp}/${S.maxHp}</span><span title="Heiltränke">🧪 ${S.potions}</span></div>
-<div class="icons"><button class="ico" title="Ton an/aus" onclick="A.sound()">${S.sound ? '🔊' : '🔇'}</button><button class="ico" title="Einstellungen" onclick="A.go('settings')">⚙️</button><button class="ico" title="Chef-Knopf (Esc)" onclick="A.boss()">📊</button></div></header>`;
+<div class="icons"><button class="ico" title="Ton an/aus" aria-label="Ton an oder aus" onclick="A.sound()">${S.sound ? '🔊' : '🔇'}</button><button class="ico" title="Einstellungen" aria-label="Einstellungen" onclick="A.go('settings')">⚙️</button><button class="ico" title="Chef-Knopf (Esc)" aria-label="Chef-Knopf" onclick="A.boss()">📊</button></div></div>
+<nav class="nav">${nav}</nav></div>`;
 }
-function hpBar(v, max, me) { return `<div class="hp ${me ? 'hpme' : ''}"><i style="width:${Math.round(100 * v / max)}%"></i></div>`; }
+function hpBar(v, max, me) { return `<div class="hp ${me ? 'me' : ''}"><i style="width:${Math.round(100 * v / max)}%"></i></div>`; }
+function pips(id) { const b = S.words[id] ? S.words[id].box : 1; let h = ''; for (let i = 2; i <= MAXBOX; i++) h += `<span class="pip ${b >= i ? 'on' : ''}"></span>`; return `<div class="pips" title="Stärke ${b - 1} von ${MAXBOX - 1}">${h}</div>`; }
+function card(w, opts) {
+  opts = opts || {};
+  if (opts.back) return `<div class="lot back" aria-label="Noch nicht gelernt"></div>`;
+  const name = cap(w.art ? w.art + ' ' + w.es : w.es + (w.fem ? ' / ' + w.fem : ''));
+  return `<div class="lot ${opts.big ? 'big' : ''} ${!opts.big && isDue(w.id) ? 'due' : ''}" ${opts.big ? '' : `role="button" tabindex="0" onclick="A.cardTap('${w.id}')" onkeydown="if(event.key==='Enter')A.cardTap('${w.id}')"`}>
+<span class="ln">${w.no}</span><div class="lp">${w.img || '✨'}</div><div class="lname">${esc(name)}</div>${opts.big ? '' : pips(w.id)}</div>`;
+}
+function fbBox(fb) {
+  return `<div class="fb ${fb.ok ? '' : 'wrong'}"><p><b>${fb.msg}</b></p>${(fb.lines || []).map(l => `<p>${l}</p>`).join('')}</div>`;
+}
+function statusLine() {
+  const L = learned().length, M = learned().filter(w => S.words[w.id].box >= MAXBOX).length, D = dueCount();
+  if (!L) return 'Noch keine Wörter gelernt. Im Zauberbuch geht es los.';
+  let s = `Du kennst ${L} ${L === 1 ? 'Wort' : 'Wörter'}`;
+  if (M) s += `, ${M} davon ${M === 1 ? 'sitzt' : 'sitzen'} fest`;
+  s += '.';
+  if (D) s += ` ${D} ${D === 1 ? 'wartet' : 'warten'} auf Wiederholung im Dungeon.`;
+  return s;
+}
 
+// ---------- Bildschirme ----------
 function scrVillage() {
-  const L = learned().length, M = learned().filter(w => S.words[w.id].box >= MAXBOX).length, N = unlearned().length, D = dueCount();
-  let h = `<section class="hero"><div class="big">🏘️</div><h2>${esText('tu pueblo')} <small class="mute">(dein Dorf)</small></h2>
-<p class="mute">${L} Zauber gelernt · ${M} gemeistert · ${D} fällig</p></section>`;
-  if (S.run) h += `<div class="card warn">Du bist mitten in einem Dungeon-Lauf. <button class="primary" onclick="A.go('dungeon')">Weiterkämpfen ⚔️</button></div>`;
-  h += `<div class="actions"><button class="primary" onclick="A.startRun()">⚔️ Dungeon betreten <small>– Stockwerk ${floor()}</small></button>
-<button onclick="A.go('book')">📖 Zauberbuch ${N ? `<span class="badge">${N} neu</span>` : ''}</button></div>`;
-  if (L < 5) h += `<p class="hint">👉 Starte im <b>Zauberbuch</b>: Lerne deine ersten Wörter. Ab 5 Wörtern kannst du kämpfen.</p>`;
-  else if (!readScrolls().length) h += `<p class="hint">👉 Lies im Zauberbuch unter „Grammatik“ eine Schriftrolle. Damit schaltest du Rätseltüren frei.</p>`;
-  h += '<h3>Gebäude</h3><div class="grid">';
+  const N = unlearned().length, L = learned().length;
+  let h = `<section class="hero"><h1>${esText('Tu pueblo')}</h1><p class="sub">Dein Dorf. ${statusLine()}</p></section>`;
+  h += `<div class="menu">
+<button class="mt ${L >= 5 ? '' : 'primary'}" onclick="A.go('book')"><span class="mi">📖</span><b>Wörter lernen</b><span>${N ? `${N} neue Karten warten` : 'Alle Karten gelernt'}</span></button>
+<button class="mt ${L >= 5 ? 'primary' : ''}" onclick="A.go('dungeon')"><span class="mi">⚔️</span><b>${S.run ? 'Weiterkämpfen' : 'In den Dungeon'}</b><span>Stockwerk ${S.run ? S.run.floor : floor()}</span></button></div>`;
+  if (L >= 5 && !readScrolls().length) h += `<p class="hint">Lies im Zauberbuch unter „Grammatik“ eine Schriftrolle. Damit schaltest du Rätseltüren frei.</p>`;
+  h += '<h2>Gebäude</h2><div class="blds">';
   GROUPS.forEach((g, i) => {
     const own = owned(g.id), prevOk = i === 0 || owned(GROUPS[i - 1].id);
     const nW = WORDS.filter(w => w.group === g.id).length, nS = C.scrolls.filter(s => s.group === g.id).length;
-    h += `<div class="bld ${own ? 'own' : ''}"><div class="be">${g.emoji}</div><div><b>${esText(g.es)}</b> <span class="mute">– ${esc(g.de)}</span>
-<p class="small">${esc(g.desc)}</p><p class="small mute">${nW} Wörter · ${nS} Schriftrolle${nS === 1 ? '' : 'n'}</p>`;
-    if (own) h += g.id === 'taberna' ? `<button onclick="A.buyPotion()">🧪 Heiltrank kaufen (${POTION_COST} 🪙)</button>` : '<span class="ok">✓ gebaut</span>';
-    else if (!prevOk) h += `<span class="mute">🔒 Zuerst ${esc(GROUPS[i - 1].de)} bauen</span>`;
-    else h += `<button ${S.oro >= g.cost ? '' : 'disabled'} onclick="A.build('${g.id}')">🔨 Bauen (${g.cost} 🪙)</button>`;
-    h += '</div></div>';
+    let act;
+    if (own) act = g.id === 'taberna' ? `<button onclick="A.buyPotion()">🧪 Heiltrank kaufen, ${POTION_COST} 🪙</button>` : '<span class="ok">✓ Gebaut</span>';
+    else if (!prevOk) act = `<span class="mute small">🔒 Erst ${esc(akk(GROUPS[i - 1].de))} bauen</span>`;
+    else act = `<button class="${S.oro >= g.cost ? 'primary' : ''}" ${S.oro >= g.cost ? '' : 'disabled'} onclick="A.build('${g.id}')">🔨 Bauen für ${g.cost} 🪙</button>`;
+    h += `<div class="bld ${own ? '' : 'locked'}"><span class="be">${g.emoji}</span><div><div class="bn">${esText(g.es)}</div><div class="mute small">${esc(g.de)}: ${nW} Wörter, ${nS} Schriftrolle${nS === 1 ? '' : 'n'}</div></div><div class="act">${act}</div></div>`;
   });
   return h + '</div>';
 }
 
 function scrBook() {
-  let h = `<h2>📖 Zauberbuch</h2><div class="tabs"><button class="${UI.tab === 'words' ? 'on' : ''}" onclick="A.tab('words')">Wörter</button><button class="${UI.tab === 'grammar' ? 'on' : ''}" onclick="A.tab('grammar')">Grammatik</button></div>`;
+  let h = `<h1>Zauberbuch</h1><div class="seg" role="tablist"><button role="tab" class="${UI.tab === 'words' ? 'on' : ''}" onclick="A.tab('words')">Wörter</button><button role="tab" class="${UI.tab === 'grammar' ? 'on' : ''}" onclick="A.tab('grammar')">Grammatik</button></div>`;
   if (UI.tab === 'words') {
     const N = unlearned().length;
-    h += N ? `<button class="primary" style="width:100%" onclick="A.learnStart()">✨ ${Math.min(5, N)} neue Wörter lernen <small>(${N} verfügbar)</small></button>`
-           : `<p class="hint">Alle Wörter der gebauten Gebäude sind gelernt. Baue ein neues Gebäude für mehr Wörter.</p>`;
-    h += `<p class="small mute">★ = Stärke des Zaubers (Leitner-Box). Richtige Antworten steigern sie, falsche setzen sie zurück. Tippe ein Wort zum Anhören.</p>`;
+    h += N ? `<button class="primary wide" onclick="A.learnStart()">✨ ${Math.min(5, N)} neue Karten aufdecken</button>`
+           : `<p class="hint">Alle Karten der gebauten Gebäude sind aufgedeckt. Baue im Dorf ein neues Gebäude für mehr Wörter.</p>`;
+    h += `<div class="legend"><span><i style="background:var(--rosa)"></i>Stärke des Zaubers</span><span><i style="background:var(--chile)"></i>Fällig zur Wiederholung</span><span>Karte antippen = anhören</span></div>`;
     GROUPS.forEach(g => {
       const ws = WORDS.filter(w => w.group === g.id);
-      h += `<h3>${g.emoji} ${esc(g.es)}</h3>`;
-      if (!owned(g.id)) { h += `<p class="mute small">🔒 ${ws.length} Wörter – Gebäude noch nicht gebaut</p>`; return; }
-      ws.forEach(w => {
-        const st = S.words[w.id];
-        h += st ? `<div class="wrow" onclick="A.sayW('${w.id}')"><span class="wi">${w.img || '✨'}</span><span class="wt"><b>${esc(wEs(w))}</b><br><span class="mute small">${esc(w.de)}</span></span><span class="stars">${stars(w.id)}${st.due <= Date.now() ? '<span class="due">fällig</span>' : ''}</span></div>`
-                : `<div class="wrow locked"><span class="wi">❔</span><span class="wt mute">noch nicht gelernt</span></div>`;
-      });
+      h += `<h2>${g.emoji} ${esText(g.es)}</h2>`;
+      if (!owned(g.id)) { h += `<p class="mute small">🔒 ${ws.length} Karten. Baue zuerst ${esc(akk(g.de))}.</p>`; return; }
+      h += `<div class="cards">${ws.map(w => S.words[w.id] ? card(w) : card(w, { back: true })).join('')}</div>`;
     });
   } else {
-    h += `<p class="small mute">Jede gelesene Schriftrolle schaltet neue Rätseltüren im Dungeon frei.</p>`;
+    h += `<p class="mute small">Jede gelesene Schriftrolle schaltet neue Rätseltüren im Dungeon frei.</p><div class="rows">`;
     C.scrolls.forEach(s => {
       const g = G[s.group];
       h += owned(s.group)
-        ? `<div class="wrow" onclick="A.openScroll('${s.id}')"><span class="wi">📜</span><span class="wt"><b>${esc(s.title)}</b><br><span class="mute small">${esc(g.es)}</span></span><span>${S.scrolls[s.id] ? '<span class="ok">✓ gelesen</span>' : '<span class="badge">neu</span>'}</span></div>`
-        : `<div class="wrow locked"><span class="wi">🔒</span><span class="wt">${esc(s.title)}<br><span class="small">${esc(g.de)} bauen</span></span></div>`;
+        ? `<button class="srow" onclick="A.openScroll('${s.id}')"><span class="si">📜</span><span class="st"><b>${esc(s.title)}</b><br><span class="mute small">${esc(g.de)}</span></span>${S.scrolls[s.id] ? '<span class="chip done">Gelesen</span>' : '<span class="chip new">Neu</span>'}</button>`
+        : `<div class="srow locked"><span class="si">🔒</span><span class="st"><b>${esc(s.title)}</b><br><span class="small">Baue zuerst ${esc(akk(g.de))}</span></span></div>`;
     });
+    h += '</div>';
   }
   return h;
 }
 
 function scrScroll() {
   const s = SC[UI.scroll]; if (!s) return scrBook();
-  let h = `<h2>📜 ${esc(s.title)}</h2><div class="scroll">${s.html}<p><b>Beispiele</b> (antippen zum Anhören/Übersetzen):</p>${s.examples.map(e => `<p>${esText(e)} <button class="ico" onclick="A.sayT(${esc(JSON.stringify(e))})">🔊</button></p>`).join('')}</div>`;
-  h += `<div class="row"><button onclick="A.go('book')">← Zurück</button>${S.scrolls[s.id] ? '<span class="ok">✓ Rätsel freigeschaltet</span>' : `<button class="primary" onclick="A.readScroll('${s.id}')">✓ Verstanden – Rätsel freischalten</button>`}</div>`;
-  return h;
+  return `<h1>📜 ${esc(s.title)}</h1><div class="scroll">${s.html}<p><b>Beispiele</b> (Wörter antippen zum Übersetzen):</p><div class="exs">${s.examples.map(e => `<p>${esText(e)} <button class="ico" aria-label="Anhören" onclick="A.sayT(${esc(JSON.stringify(e))})">🔊</button></p>`).join('')}</div></div>
+<div class="row">${S.scrolls[s.id] ? '<span class="ok">✓ Rätseltüren freigeschaltet</span>' : `<button class="primary wide" onclick="A.readScroll('${s.id}')">Verstanden, Rätseltüren freischalten</button>`}</div>`;
 }
 
 function scrLearn() {
   const L = UI.learn; if (!L) return scrBook();
   if (L.phase === 'card') {
     const w = W[L.ids[L.i]];
-    return `<h2>✨ Neuer Zauber</h2><div class="lcard"><div class="bigimg">${w.img || '✨'}</div><div class="es">${esc(wEs(w))}</div>
-<button onclick="A.sayW('${w.id}')">🔊 Anhören</button><div class="de">${esc(w.de)}</div>
-<div class="ex"><p>${esText(w.ex)}</p><p class="mute">${esc(w.exDe)}</p></div>${w.note ? `<p class="note">💡 ${esc(w.note)}</p>` : ''}</div>
-<div class="row"><span class="mute">${L.i + 1} / ${L.ids.length}</span><button class="primary" onclick="A.lNext()">Weiter →</button></div>`;
+    return `<div class="row" style="margin:0 0 12px"><h1 style="margin:0">Neue Karte</h1><span class="counter">${L.i + 1} von ${L.ids.length}</span></div>
+${card(w, { big: true })}
+<div class="center"><p class="learn-de">${esc(w.de)}</p><button onclick="A.sayW('${w.id}')">🔊 Anhören</button></div>
+<div class="ex"><p>${esText(w.ex)}</p><p class="mute">${esc(w.exDe)}</p></div>${w.note ? `<p class="note">💡 ${esc(w.note)}</p>` : ''}
+<button class="primary wide" style="margin-top:12px" onclick="A.lNext()">${L.i + 1 < L.ids.length ? 'Nächste Karte' : 'Zum Kurztest'}</button>`;
   }
   if (L.phase === 'check') {
     const q = L.q, w = W[q.word];
-    let h = `<h2>🧠 Kurzer Test</h2><p class="mute small">Noch ${L.queue.length} Wörter. Falsche kommen nochmal dran.</p>`;
-    h += `<div class="prompt">Was bedeutet …<div class="es">${esc(wEs(w))}</div><button class="ico" onclick="A.sayW('${w.id}')">🔊</button></div>`;
-    if (L.fb) return h + fbBox(L.fb) + `<button class="primary" style="width:100%" onclick="A.lCont()">Weiter →</button>`;
+    let h = `<div class="row" style="margin:0 0 4px"><h1 style="margin:0">Kurztest</h1><span class="counter">noch ${L.queue.length}</span></div><p class="mute small">Falsche Antworten kommen nochmal dran.</p>`;
+    h += `<div class="prompt">Was bedeutet …<div class="big-es">${esc(wEs(w))}</div><button class="ico" aria-label="Anhören" onclick="A.sayW('${w.id}')">🔊</button></div>`;
+    if (L.fb) return h + fbBox(L.fb) + `<button class="primary wide" onclick="A.lCont()">Weiter</button>`;
     return h + `<div class="opts">${q.options.map((o, i) => `<button onclick="A.lAns(${i})">${esc(o)}</button>`).join('')}</div>`;
   }
-  return `<div class="hero"><div class="bigimg">🎉</div><h2>${L.ids.length} neue Zauber gelernt!</h2><p class="mute">Sie tauchen ab jetzt als Gegner im Dungeon auf.</p></div>
-<div class="actions"><button class="primary" onclick="A.startRun()">⚔️ Direkt in den Dungeon</button><button onclick="A.go('book')">📖 Zurück zum Zauberbuch</button></div>`;
-}
-
-function fbBox(fb) {
-  return `<div class="fb ${fb.ok ? 'good' : 'wrong'}"><p><b>${fb.msg}</b></p>${(fb.lines || []).map(l => `<p>${l}</p>`).join('')}</div>`;
+  return `<div class="endbox"><div class="pic">🎉</div><h1>${L.ids.length} neue Zauber</h1><p class="mute">Ab jetzt tauchen sie als Gegner im Dungeon auf.</p></div>
+<div class="cards" style="margin-bottom:16px">${L.ids.map(id => card(W[id])).join('')}</div>
+<div class="menu"><button class="mt" onclick="A.go('book')"><span class="mi">📖</span><b>Weiterlernen</b><span>Zurück ins Zauberbuch</span></button><button class="mt primary" onclick="A.go('dungeon')"><span class="mi">⚔️</span><b>In den Dungeon</b><span>Gleich ausprobieren</span></button></div>`;
 }
 
 function scrDungeon() {
-  const R = S.run; if (!R) return scrVillage();
+  const R = S.run;
+  if (!R) return scrLobby();
   const r = R.room;
-  let h = `<div class="path">${R.rooms.map((t, i) => `<span class="node ${i < R.i ? 'done' : i === R.i ? 'cur' : ''}">${ROOMICON[t]}</span>`).join('<span class="dash">–</span>')}</div>
-<p class="mute small center">Stockwerk ${R.floor} · Raum ${Math.min(R.i + 1, R.rooms.length)}/${R.rooms.length} · Beute 🪙 ${R.oro}</p>`;
-  if (r.type === 'end') return h + renderEnd(r);
-  h += `<div class="small">Du ❤️ ${S.hp}/${S.maxHp}</div>${hpBar(S.hp, S.maxHp, true)}`;
+  if (r.type === 'end') return renderEnd(r);
+  let h = `<div class="runbar"><div class="hpbox"><span class="small">❤️ ${S.hp} von ${S.maxHp}</span>${hpBar(S.hp, S.maxHp, true)}</div>`;
+  if (!r.fb && !r.won && !r.done) h += `<button ${S.potions ? '' : 'disabled'} onclick="A.potion()">🧪 Trank</button><button onclick="A.flee()" title="Beute behalten und zurück ins Dorf">🏃 Fliehen</button>`;
+  h += `</div><div class="path" aria-label="Räume dieses Stockwerks">${R.rooms.map((t, i) => `<span class="node ${i < R.i ? 'done' : i === R.i ? 'cur' : ''}">${ROOMICON[t]}</span>`).join('')}</div>
+<p class="where">Stockwerk ${R.floor}, Raum ${R.i + 1} von ${R.rooms.length}. Beute bisher: ${R.oro} 🪙</p>`;
   if (r.type === 'fight' || r.type === 'boss') h += renderFight(r);
   else if (r.type === 'puzzle') h += renderPuzzle(r);
   else if (r.type === 'npc') h += renderNpc(r);
-  if (!r.fb && !r.won && !r.done) h += `<div class="row"><button title="Beute behalten und zurück ins Dorf" onclick="A.flee()">🏃 Fliehen</button>${S.potions ? `<button onclick="A.potion()">🧪 Trank +${POTION_HEAL}❤️</button>` : ''}</div>`;
+  return h;
+}
+
+function scrLobby() {
+  const L = learned().length, D = dueCount();
+  let h = `<div class="lobby"><h1>Dungeon</h1><p class="mute">Stockwerk ${floor()}. Jedes gebaute Gebäude öffnet ein tieferes Stockwerk.</p>`;
+  if (L < 5) return h + `<div class="box"><p>Du brauchst mindestens 5 gelernte Wörter als Zauber. Bisher: ${L}.</p><button class="primary wide" onclick="A.go('book')">📖 Im Zauberbuch lernen</button></div></div>`;
+  h += `<div class="legendrooms"><span>⚔️</span><span>Kampf: Die Gegner sind deine Wörter${D ? `, zuerst die ${D} fälligen` : ''}</span>
+<span>🚪</span><span>Rätseltür: Grammatik aus deinen Schriftrollen${readScrolls().length ? '' : ' <span class="mute">(noch keine gelesen)</span>'}</span>
+<span>💬</span><span>Begegnung: Jemand spricht dich auf Spanisch an</span>
+<span>👑</span><span>Boss am Ende: Wörter und Grammatik gemischt</span></div>
+<p class="mute small">Fliehen geht jederzeit, die Beute behältst du. Wer besiegt wird, verliert die Beute dieses Laufs.</p>
+<button class="primary wide" style="min-height:58px;font-size:1.1em" onclick="A.startRun()">⚔️ Stockwerk ${floor()} betreten</button></div>`;
   return h;
 }
 
 function renderFight(r) {
   const boss = r.type === 'boss';
-  let h = `<div class="enemy ${r.fb && !r.fb.ok ? 'shake' : ''}" style="margin-top:10px"><div class="me">${r.m.e}</div><div><b>${esText(r.m.es)}</b> <span class="mute">– ${esc(r.m.de)}</span>${boss ? ' <span class="badge">BOSS</span>' : ''}</div>${hpBar(r.hp, r.maxHp)}</div>`;
-  if (r.won) return h + fbBox(r.fb) + `<button class="primary" style="width:100%" onclick="A.next()">Weiter →</button>`;
-  if (r.fb) return h + fbBox(r.fb) + `<button class="primary" style="width:100%" onclick="A.fbNext()">Weiter →</button>`;
+  let h = `<div class="enemy ${r.fb && !r.fb.ok ? 'shake' : ''}"><div class="me">${r.m.e}</div><div><span class="en">${esText(cap(r.m.es))}</span> <span class="mute">${esc(r.m.de)}</span>${boss ? '<span class="boss-tag">Boss</span>' : ''}</div>${hpBar(r.hp, r.maxHp)}</div>`;
+  if (r.won) return h + fbBox(r.fb) + `<button class="primary wide" onclick="A.next()">Nächster Raum</button>`;
+  if (r.fb) return h + fbBox(r.fb) + `<button class="primary wide" onclick="A.fbNext()">Weiter</button>`;
   if (!r.q) {
-    if (boss) return h + `<p class="center mute">Der Boss stellt dir Fragen zu Wörtern und Grammatik. Jede richtige Antwort trifft.</p><button class="primary" style="width:100%" onclick="A.bossAsk()">⚔️ Kampf beginnen</button>`;
-    return h + `<p class="center mute">Wähle deinen Zauber:</p><div class="opts">
-<button onclick="A.attack('quick')">⚔️ Schnell<br><small class="mute">Auswahl · 1 Schaden</small></button>
-<button class="primary" onclick="A.attack('type')">🔮 Mächtig<br><small>Tippen · bis 3 Schaden</small></button></div>`;
+    if (boss) return h + `<p class="center mute">Der Boss stellt Fragen zu Wörtern und Grammatik. Jede richtige Antwort trifft.</p><button class="primary wide" onclick="A.bossAsk()">⚔️ Kampf beginnen</button>`;
+    return h + `<p class="center mute">Welchen Zauber wirkst du?</p><div class="opts">
+<button class="spell" onclick="A.attack('quick')"><b>⚔️ Schnell</b><span>Antwort wählen, 1 Schaden</span></button>
+<button class="spell primary" onclick="A.attack('type')"><b>🔮 Mächtig</b><span>Wort tippen, bis 3 Schaden</span></button></div>`;
   }
   return h + renderQ(r.q);
 }
 
 function renderQ(q) {
-  if (q.mode === 'gram') return `<div class="prompt">${q.prompt}</div><div class="opts">${q.options.map((o, i) => `<button onclick="A.ans(${i})">${esc(o)}</button>`).join('')}</div>`;
+  if (q.mode === 'gram') return `<div class="prompt">${q.prompt}</div><div class="opts es">${q.options.map((o, i) => `<button onclick="A.ans(${i})">${esc(o)}</button>`).join('')}</div>`;
   const w = W[q.word];
   let p;
-  if (q.mode === 'es2de') p = `Was bedeutet …<div class="es">${esc(wEs(w))}</div><button class="ico" onclick="A.sayW('${w.id}')">🔊</button>`;
-  else if (q.mode === 'audio') p = `Hör genau hin … was bedeutet das?<div class="bigimg">👂</div><button onclick="A.sayW('${w.id}')">🔊 Nochmal hören</button>`;
-  else p = `<div class="bigimg">${w.img || ''}</div><div style="font-size:1.3em">${esc(w.de)}</div>${w.img ? '' : `<span class="mute small">(${{ verb: 'Verb', other: 'Ausdruck', pron: 'Pronomen', adj: 'Adjektiv', num: 'Zahl', noun: 'Nomen' }[w.type]})</span>`}`;
+  if (q.mode === 'es2de') p = `Was bedeutet …<div class="big-es">${esc(wEs(w))}</div><button class="ico" aria-label="Anhören" onclick="A.sayW('${w.id}')">🔊</button>`;
+  else if (q.mode === 'audio') p = `Hör genau hin. Was bedeutet das?<div class="pic">👂</div><button onclick="A.sayW('${w.id}')">🔊 Nochmal hören</button>`;
+  else p = `<div class="pic">${w.img || ''}</div><div style="font-size:1.35em;font-weight:700">${esc(w.de)}</div>${w.img ? '' : `<span class="mute small">${{ verb: 'Verb', other: 'Ausdruck', pron: 'Pronomen', adj: 'Adjektiv', num: 'Zahl', noun: 'Nomen' }[w.type]}</span>`}`;
   if (q.mode === 'type') {
-    return `<div class="prompt"><span class="mute small">Tippe auf Spanisch${w.art ? ' (mit Artikel = kritischer Treffer)' : ''}:</span>${p}</div>
-<input id="ti" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="${w.art ? 'z. B. el perro' : 'auf Spanisch …'}" onkeydown="if(event.key==='Enter')A.typed()">
-<div class="acc">${['á', 'é', 'í', 'ó', 'ú', 'ñ', 'ü'].map(c => `<button onclick="A.acc('${c}')">${c}</button>`).join('')}</div>
-<div class="row"><button onclick="A.giveUp()">🤷 Weiß nicht</button><button class="primary" onclick="A.typed()">🔮 Zaubern</button></div>`;
+    return `<div class="prompt"><span class="mute small">Auf Spanisch tippen${w.art ? '. Mit Artikel gibt es einen kritischen Treffer.' : ''}</span>${p}</div>
+<input id="ti" class="es" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="${w.art ? 'z. B. el perro' : 'auf Spanisch'}" onkeydown="if(event.key==='Enter')A.typed()">
+<div class="acc">${['á', 'é', 'í', 'ó', 'ú', 'ñ', 'ü'].map(c => `<button onclick="A.acc('${c}')" aria-label="${c} einfügen">${c}</button>`).join('')}</div>
+<div class="row"><button onclick="A.giveUp()">Weiß ich nicht</button><button class="primary" onclick="A.typed()">🔮 Zaubern</button></div>`;
   }
-  return `<div class="prompt">${p}</div><div class="opts">${q.options.map((o, i) => `<button onclick="A.ans(${i})">${esc(o)}</button>`).join('')}</div>`;
+  return `<div class="prompt">${p}</div><div class="opts ${q.mode === 'de2es' ? 'es' : ''}">${q.options.map((o, i) => `<button onclick="A.ans(${i})">${esc(o)}</button>`).join('')}</div>`;
 }
 
 function renderPuzzle(r) {
   const p = r.p;
-  let h = `<div class="bigimg" style="margin-top:10px">🚪</div><p class="mute center">Eine verschlossene Tür. Ein Rätsel ist eingeritzt:</p>`;
-  if (r.done) return h + fbBox(r.fb) + `<button class="primary" style="width:100%" onclick="A.next()">Weiter →</button>`;
-  if (p.kind === 'choice') return h + `<div class="prompt">${p.prompt}</div><div class="opts">${p.options.map((o, i) => `<button onclick="A.puz(${i})">${esc(o)}</button>`).join('')}</div>`;
+  let h = `<div class="door">🚪</div><p class="mute center">Eine verschlossene Tür. Ein Rätsel ist eingeritzt.</p>`;
+  if (r.done) return h + fbBox(r.fb) + `<button class="primary wide" onclick="A.next()">Nächster Raum</button>`;
+  if (p.kind === 'choice') return h + `<div class="prompt">${p.prompt}</div><div class="opts es">${p.options.map((o, i) => `<button onclick="A.puz(${i})">${esc(o)}</button>`).join('')}</div>`;
   const placed = r.picked.map((ti, k) => `<button class="tile on" onclick="A.unpick(${k})">${esc(p.tiles[ti])}</button>`).join('');
-  return h + `<div class="prompt"><span class="mute">Bilde den Satz auf Spanisch:</span><div style="font-size:1.25em;margin-top:6px"><b>${esc(p.de)}</b></div></div>
+  return h + `<div class="prompt"><span class="mute">Bilde den Satz auf Spanisch:</span><div style="font-size:1.3em;margin-top:6px"><b>${esc(p.de)}</b></div></div>
 <div class="answer">${placed || '<span class="mute small">Tippe die Wörter in der richtigen Reihenfolge an</span>'}</div>
 <div class="tiles">${p.tiles.map((t, ti) => `<button class="tile ${r.picked.includes(ti) ? 'used' : ''}" onclick="A.pickTile(${ti})">${esc(t)}</button>`).join('')}</div>
-<button class="primary" style="width:100%" ${r.picked.length === p.tiles.length ? '' : 'disabled'} onclick="A.checkOrder()">Prüfen</button>`;
+<button class="primary wide" ${r.picked.length === p.tiles.length ? '' : 'disabled'} onclick="A.checkOrder()">Prüfen</button>`;
 }
 
 function renderNpc(r) {
   const d = DLG[r.d];
-  let h = `<div class="center" style="margin-top:10px"><div class="bigimg">${d.npc}</div><b>${esText(d.name)}</b></div>
-<div class="speech">${d.lines.map(l => `<p>${esText(l.es)}</p>`).join('')}<button class="ico" onclick="A.sayDlg()">🔊</button></div>`;
-  if (r.fb) return h + fbBox(r.fb) + `<div class="trans"><p class="mute small">Übersetzung:</p>${d.lines.map(l => `<p>${esc(l.de)}</p>`).join('')}</div><button class="primary" style="width:100%" onclick="A.next()">Weiter →</button>`;
-  return h + `<p class="mute small">Wörter antippen = Übersetzung. Was antwortest du?</p>${r.order.map(i => `<div class="choice"><div>${esText(d.choices[i].es)}</div><button onclick="A.reply(${i})">Sagen</button></div>`).join('')}`;
+  let h = `<div class="npc"><div class="me">${d.npc}</div>${esText(d.name)}</div>
+<div class="speech">${d.lines.map(l => `<p>${esText(l.es)}</p>`).join('')}<button class="ico" aria-label="Vorlesen" onclick="A.sayDlg()">🔊</button></div>`;
+  if (r.fb) return h + fbBox(r.fb) + `<div class="trans"><p class="small">Übersetzung:</p>${d.lines.map(l => `<p>${esc(l.de)}</p>`).join('')}</div><button class="primary wide" onclick="A.next()">Nächster Raum</button>`;
+  return h + `<p class="mute small">Unterstrichene Wörter antippen = Übersetzung. Was antwortest du?</p>${r.order.map(i => `<div class="choice"><div>${esText(d.choices[i].es)}</div><button onclick="A.reply(${i})">Sagen</button></div>`).join('')}`;
 }
 
 function renderEnd(r) {
-  if (r.win) return `<div class="hero"><div class="bigimg">🏆</div><h2>Stockwerk geschafft!</h2><p>Beute: <b>🪙 ${r.oro}</b></p></div><button class="primary" style="width:100%" onclick="A.home()">🏘️ Zurück ins Dorf</button>`;
-  if (r.fled) return `<div class="hero"><div class="bigimg">🏃</div><h2>Geflohen</h2><p>Du rettest deine Beute: <b>🪙 ${r.oro}</b></p></div><button class="primary" style="width:100%" onclick="A.home()">🏘️ Zurück ins Dorf</button>`;
-  return `<div class="hero"><div class="bigimg">🪦</div><h2>Besiegt …</h2><p>Die Beute dieses Laufs (🪙 ${r.oro}) ist verloren. Deine gelernten Zauber bleiben.</p></div><button class="primary" style="width:100%" onclick="A.home()">🏘️ Zurück ins Dorf</button>`;
+  const [pic, title, text] = r.win ? ['🏆', 'Stockwerk geschafft', `Du bringst ${r.oro} 🪙 mit nach Hause.`]
+    : r.fled ? ['🏃', 'Geflohen', `Du rettest deine Beute: ${r.oro} 🪙.`]
+    : ['🪦', 'Besiegt', `Die Beute dieses Laufs (${r.oro} 🪙) ist verloren. Deine gelernten Zauber bleiben.`];
+  return `<div class="endbox"><div class="pic">${pic}</div><h1>${title}</h1><p>${text}</p></div><button class="primary wide" onclick="A.home()">🏘️ Zurück ins Dorf</button>`;
 }
 
 function scrSettings() {
   let code = ''; try { code = btoa(unescape(encodeURIComponent(JSON.stringify(S)))); } catch (e) {}
-  return `<h2>⚙️ Einstellungen</h2>
-<div class="card"><b>Aussprache</b><p class="small">${!canSpeak() ? '❌ Dein Browser unterstützt keine Sprachausgabe.' : VOICE ? `✓ Stimme: ${esc(VOICE.name)} (${esc(VOICE.lang)})` : '⚠️ Keine spanische Stimme gefunden. In Chrome und Edge ist meist eine dabei. Unter Windows lässt sich Spanisch in den Spracheinstellungen nachinstallieren.'}</p>
-<p>Ton: <button onclick="A.sound()">${S.sound ? '🔊 an' : '🔇 aus'}</button></p>
-<label class="small">Sprechtempo: ${S.rate.toFixed(2)}<input type="range" min="0.6" max="1.1" step="0.05" value="${S.rate}" onchange="A.rate(this.value)"></label>
-<p><button onclick="A.sayT('Hola, ¿cómo estás?')">🔊 Testen</button></p></div>
-<div class="card"><b>Spielstand übertragen</b><p class="small mute">Der Spielstand liegt nur in diesem Browser. Um ihn z. B. von der Arbeit aufs Handy zu bringen: Code kopieren und dort einfügen.</p>
-<textarea readonly onclick="this.select()">${code}</textarea>
-<p class="small">Code einfügen:</p><textarea id="imp" placeholder="Spielstand-Code hier einfügen"></textarea>
-<p><button onclick="A.importSave()">⬆️ Laden</button></p></div>
-<div class="card"><b>Neu anfangen</b><p class="small mute">Löscht alles, auch den Lernfortschritt.</p>
-${UI.resetAsk ? '<button style="border-color:var(--red)" onclick="A.reset(true)">⚠️ Wirklich alles löschen</button> <button onclick="A.reset(false)">Abbrechen</button>' : '<button onclick="A.reset()">🗑️ Spielstand zurücksetzen</button>'}</div>
-<p class="small mute">Tipp: <b>Esc</b> oder 📊 = Chef-Knopf.</p>
-<button onclick="A.go('village')">← Zurück</button>`;
+  return `<h1>Einstellungen</h1>
+<div class="box"><h2>Aussprache</h2><p class="small">${!canSpeak() ? '❌ Dieser Browser hat keine Sprachausgabe.' : VOICE ? `✓ Stimme: ${esc(VOICE.name)} (${esc(VOICE.lang)})` : '⚠️ Keine spanische Stimme gefunden. In Chrome und Edge ist meist eine dabei. Unter Windows lässt sich Spanisch in den Spracheinstellungen nachinstallieren.'}</p>
+<p><button onclick="A.sound()">${S.sound ? '🔊 Ton ist an' : '🔇 Ton ist aus'}</button> <button onclick="A.sayT('Hola, ¿cómo estás?')">Stimme testen</button></p>
+<label class="small">Sprechtempo ${S.rate.toFixed(2)}<input type="range" min="0.6" max="1.1" step="0.05" value="${S.rate}" onchange="A.rate(this.value)"></label></div>
+<div class="box"><h2>Spielstand übertragen</h2><p class="small mute">Der Spielstand liegt nur in diesem Browser. Code kopieren und auf dem anderen Gerät einfügen.</p>
+<textarea readonly onclick="this.select()" aria-label="Dein Spielstand-Code">${code}</textarea>
+<p class="small">Code von einem anderen Gerät:</p><textarea id="imp" placeholder="Spielstand-Code hier einfügen"></textarea>
+<p><button onclick="A.importSave()">Spielstand laden</button></p></div>
+<div class="box"><h2>Neu anfangen</h2><p class="small mute">Löscht alles, auch den Lernfortschritt.</p>
+${UI.resetAsk ? '<button style="border-color:var(--chile)" onclick="A.reset(true)">⚠️ Ja, alles löschen</button> <button onclick="A.reset(false)">Abbrechen</button>' : '<button onclick="A.reset()">Spielstand löschen</button>'}</div>
+<p class="small mute">Esc oder 📊 öffnet den Chef-Knopf.</p>`;
 }
 
 const SCREENS = { village: scrVillage, book: scrBook, scroll: scrScroll, learn: scrLearn, dungeon: scrDungeon, settings: scrSettings };
 function render() {
-  app.innerHTML = header() + (SCREENS[S.screen] || scrVillage)();
+  const b = BACK[S.screen];
+  const back = b ? `<button class="back" onclick="A.back()">‹ ${b[1]}</button>` : '';
+  app.innerHTML = header() + '<main>' + back + (SCREENS[S.screen] || scrVillage)() + '</main>';
   save();
   const ti = document.getElementById('ti'); if (ti) ti.focus();
   if (UI.autoSay) { const t = UI.autoSay; UI.autoSay = null; setTimeout(() => speak(t), 150); }
@@ -489,8 +619,8 @@ function toast(html) { const t = document.getElementById('toast'); t.innerHTML =
 // ---------- Aktionen ----------
 function resolve(r, ok, dmg, lines) {
   let msg;
-  if (ok) { r.hp = Math.max(0, r.hp - dmg); msg = dmg >= 3 ? `💥 Kritischer Treffer! ${dmg} Schaden` : `✓ Richtig! ${dmg} Schaden`; }
-  else { const a = atk(); hurt(a); msg = `✗ Daneben! Du verlierst ${a} ❤️`; }
+  if (ok) { r.hp = Math.max(0, r.hp - dmg); msg = dmg >= 3 ? `💥 Kritischer Treffer, ${dmg} Schaden` : `✓ Richtig, ${dmg} Schaden`; }
+  else { const a = atk(); hurt(a); msg = `✗ Daneben. Du verlierst ${a} ❤️`; }
   r.fb = { ok, msg, lines }; r.q = null;
 }
 function finishFight(r) {
@@ -498,42 +628,48 @@ function finishFight(r) {
   const gain = boss ? 15 + 5 * R.floor : 3 + R.floor + rnd(3);
   R.oro += gain; S.stats.kills++;
   let extra = '';
-  if (boss) { S.potions++; S.stats.bosses++; extra = ' und 🧪 1 Heiltrank'; }
-  r.won = true; r.fb = { ok: true, msg: `${r.m.e} besiegt! +${gain} 🪙${extra}` };
+  if (boss) { S.potions++; S.stats.bosses++; extra = ' und 1 Heiltrank'; }
+  r.won = true; r.fb = { ok: true, msg: `${r.m.e} besiegt. +${gain} 🪙${extra}` };
 }
 function die() { const R = S.run; S.stats.deaths++; R.room = { type: 'end', win: false, oro: R.oro }; R.oro = 0; }
+function top() { window.scrollTo(0, 0); }
 
 const A = window.A = {
-  go(s) { S.screen = s; UI.resetAsk = false; render(); window.scrollTo(0, 0); },
+  go(s) {
+    if (s === 'settings' && S.screen !== 'settings') UI.prev = S.screen;
+    S.screen = s; UI.resetAsk = false; render(); top();
+  },
+  back() { const b = BACK[S.screen]; A.go(b && b[0] ? b[0] : (UI.prev || 'village')); },
   tab(t) { UI.tab = t; render(); },
   sound() { S.sound = !S.sound; if (!S.sound && canSpeak()) speechSynthesis.cancel(); render(); },
   rate(v) { S.rate = parseFloat(v); render(); },
   sayW(id) { speak(wSay(W[id])); },
   sayT(t) { speak(t); },
+  cardTap(id) { const w = W[id]; speak(wSay(w)); toast(`<b>${esc(wEs(w))}</b> = ${esc(w.de)}`); },
   sayDlg() { const r = S.run && S.run.room; if (r && r.d) speak(DLG[r.d].lines.map(l => l.es).join(' ')); },
   boss() { toggleBoss(); },
   build(id) {
     const g = G[id]; if (S.oro < g.cost) return;
     S.oro -= g.cost; S.buildings[id] = true;
-    toast(`${g.emoji} ${esc(g.es)} gebaut! Neue Wörter & Schriftrollen im Zauberbuch.`); render();
+    toast(`${g.emoji} <b>${esc(g.es)}</b> gebaut. Neue Karten und Schriftrollen im Zauberbuch.`); render();
   },
-  buyPotion() { if (S.oro < POTION_COST) { toast('Nicht genug Gold.'); return; } S.oro -= POTION_COST; S.potions++; toast('🧪 Heiltrank gekauft.'); render(); },
-  potion() { if (!S.potions || S.hp >= S.maxHp) { toast(S.hp >= S.maxHp ? 'Du bist schon voll geheilt.' : 'Keine Tränke.'); return; } S.potions--; S.hp = Math.min(S.maxHp, S.hp + POTION_HEAL); toast(`🧪 +${POTION_HEAL} ❤️`); render(); },
+  buyPotion() { if (S.oro < POTION_COST) { toast('Dafür fehlt dir Gold.'); return; } S.oro -= POTION_COST; S.potions++; toast('🧪 Heiltrank gekauft.'); render(); },
+  potion() { if (!S.potions || S.hp >= S.maxHp) { toast(S.hp >= S.maxHp ? 'Du hast volle Leben.' : 'Keine Tränke mehr.'); return; } S.potions--; S.hp = Math.min(S.maxHp, S.hp + POTION_HEAL); toast(`🧪 +${POTION_HEAL} ❤️`); render(); },
 
   // Lernen
   learnStart() {
     const ids = unlearned().slice(0, 5).map(w => w.id); if (!ids.length) return;
-    UI.learn = { ids, i: 0, phase: 'card' }; S.screen = 'learn'; UI.autoSay = wSay(W[ids[0]]); render();
+    UI.learn = { ids, i: 0, phase: 'card' }; S.screen = 'learn'; UI.autoSay = wSay(W[ids[0]]); render(); top();
   },
   lNext() {
     const L = UI.learn; L.i++;
     if (L.i < L.ids.length) { UI.autoSay = wSay(W[L.ids[L.i]]); }
     else { L.phase = 'check'; L.queue = shuffle(L.ids); L.q = learnQ(L.queue[0]); L.fb = null; }
-    render();
+    render(); top();
   },
   lAns(i) {
     const L = UI.learn, q = L.q, w = W[q.word], ok = q.options[i] === q.answer;
-    L.fb = ok ? { ok, msg: '✓ Richtig!' } : { ok, msg: '✗ Nicht ganz.', lines: [`<b>${esc(wEs(w))}</b> = ${esc(w.de)}`] };
+    L.fb = ok ? { ok, msg: '✓ Richtig' } : { ok, msg: '✗ Nicht ganz', lines: [`<b class="es">${esc(wEs(w))}</b> = ${esc(w.de)}`] };
     if (ok) L.queue.shift(); else { L.queue.push(L.queue.shift()); speak(wSay(w)); }
     render();
   },
@@ -547,15 +683,15 @@ const A = window.A = {
   },
 
   // Grammatik
-  openScroll(id) { UI.scroll = id; S.screen = 'scroll'; render(); window.scrollTo(0, 0); },
-  readScroll(id) { S.scrolls[id] = true; toast('📜 Neue Rätseltüren im Dungeon freigeschaltet!'); render(); },
+  openScroll(id) { UI.scroll = id; S.screen = 'scroll'; render(); top(); },
+  readScroll(id) { S.scrolls[id] = true; toast('📜 Neue Rätseltüren im Dungeon freigeschaltet.'); render(); },
 
   // Dungeon
   startRun() {
     if (S.run) { A.go('dungeon'); return; }
-    if (learned().length < 5) { toast('Lerne zuerst mindestens 5 Wörter im Zauberbuch.'); A.go('book'); return; }
+    if (learned().length < 5) { A.go('dungeon'); return; }
     S.run = { floor: floor(), rooms: buildRooms(), i: 0, oro: 0, recent: [], room: null };
-    S.run.room = makeRoom(S.run.rooms[0]); S.stats.runs++; S.screen = 'dungeon'; render();
+    S.run.room = makeRoom(S.run.rooms[0]); S.stats.runs++; S.screen = 'dungeon'; render(); top();
   },
   attack(kind) {
     const r = S.run.room, w = W[r.word];
@@ -569,7 +705,7 @@ const A = window.A = {
     else {
       const w = W[q.word];
       if (r.type === 'boss' || !r.graded) { grade(w.id, ok); r.graded = true; }
-      if (!ok) { lines.push(`<b>${esc(wEs(w))}</b> = ${esc(w.de)}`); speak(wSay(w)); }
+      if (!ok) { lines.push(`<b class="es">${esc(wEs(w))}</b> = ${esc(w.de)}`); speak(wSay(w)); }
     }
     resolve(r, ok, q.dmg || 1, lines); render();
   },
@@ -578,7 +714,7 @@ const A = window.A = {
     const t = document.getElementById('ti'), r = S.run.room, w = W[r.q.word];
     const res = evalTyped(t ? t.value : '', w);
     if (!r.graded) { grade(w.id, res.ok); r.graded = true; }
-    const lines = res.ok ? res.notes : [`Richtig wäre: <b>${esc(wEs(w))}</b> = ${esc(w.de)}`];
+    const lines = res.ok ? res.notes : [`Richtig wäre <b class="es">${esc(wEs(w))}</b> = ${esc(w.de)}`];
     speak(wSay(w));
     resolve(r, res.ok, res.dmg || 0, lines); render();
   },
@@ -594,17 +730,17 @@ const A = window.A = {
     R.i++;
     if (R.i >= R.rooms.length) { R.room = { type: 'end', win: true, oro: R.oro }; S.oro += R.oro; R.oro = 0; }
     else R.room = makeRoom(R.rooms[R.i]);
-    render(); window.scrollTo(0, 0);
+    render(); top();
   },
   flee() { const R = S.run; S.oro += R.oro; R.room = { type: 'end', fled: true, oro: R.oro }; R.oro = 0; render(); },
-  home() { S.run = null; S.hp = S.maxHp; S.screen = 'village'; render(); },
+  home() { S.run = null; S.hp = S.maxHp; S.screen = 'village'; render(); top(); },
 
   // Rätsel
   puz(i) {
     const r = S.run.room, p = r.p, ok = p.options[i] === p.answer;
     r.done = true; speak(p.say);
-    if (ok) { S.run.oro += 5; r.fb = { ok, msg: '🔓 Die Tür öffnet sich! +5 🪙', lines: [p.explain] }; }
-    else { hurt(2); r.fb = { ok, msg: '⚡ Falle! Du verlierst 2 ❤️', lines: [p.explain] }; }
+    if (ok) { S.run.oro += 5; r.fb = { ok, msg: '🔓 Die Tür öffnet sich. +5 🪙', lines: [p.explain] }; }
+    else { hurt(2); r.fb = { ok, msg: '⚡ Falle. Du verlierst 2 ❤️', lines: [p.explain] }; }
     render();
   },
   pickTile(ti) { const r = S.run.room; if (!r.picked.includes(ti)) r.picked.push(ti); render(); },
@@ -612,16 +748,16 @@ const A = window.A = {
   checkOrder() {
     const r = S.run.room, p = r.p, built = r.picked.map(i => p.tiles[i]).join(' '), ok = built === p.answer.join(' ');
     r.done = true; speak(p.say);
-    const lines = [`<b>${esc(p.say)}</b> = ${esc(p.de)}`];
-    if (ok) { S.run.oro += 5; r.fb = { ok, msg: '🔓 Die Tür öffnet sich! +5 🪙', lines }; }
-    else { hurt(2); lines.unshift('Dein Satz: ' + esc(built)); r.fb = { ok, msg: '⚡ Falle! Du verlierst 2 ❤️', lines }; }
+    const lines = [`<b class="es">${esc(p.say)}</b> = ${esc(p.de)}`];
+    if (ok) { S.run.oro += 5; r.fb = { ok, msg: '🔓 Die Tür öffnet sich. +5 🪙', lines }; }
+    else { hurt(2); lines.unshift('Dein Satz: <span class="es">' + esc(built) + '</span>'); r.fb = { ok, msg: '⚡ Falle. Du verlierst 2 ❤️', lines }; }
     render();
   },
 
   // Dialoge
   reply(i) {
     const r = S.run.room, d = DLG[r.d], c = d.choices[i], good = d.choices.find(x => x.ok);
-    const lines = [`Du: „${esc(c.es)}“ = ${esc(c.de)}`];
+    const lines = [`Du sagst <span class="es">„${esc(c.es)}“</span>, also: ${esc(c.de)}`];
     if (c.ok) {
       S.dialogs[d.id] = true;
       let rw = '';
@@ -630,7 +766,7 @@ const A = window.A = {
       r.fb = { ok: true, msg: `${esc(d.okText)} ${rw}`, lines };
     } else {
       hurt(d.pen || 2);
-      lines.push(`Besser wäre: „${esc(good.es)}“ = ${esc(good.de)}`);
+      lines.push(`Besser wäre <span class="es">„${esc(good.es)}“</span>: ${esc(good.de)}`);
       r.fb = { ok: false, msg: `${esc(d.badText)} −${d.pen || 2} ❤️`, lines };
     }
     speak(c.es); render();
@@ -643,10 +779,10 @@ const A = window.A = {
       const o = JSON.parse(decodeURIComponent(escape(atob(v.trim()))));
       if (!o || o.v !== 1) throw 0;
       S = Object.assign(fresh(), o); S.screen = 'village'; toast('✓ Spielstand geladen.'); render();
-    } catch (e) { toast('❌ Der Code ist ungültig.'); }
+    } catch (e) { toast('Dieser Code ist ungültig. Kopiere ihn vollständig aus den Einstellungen des anderen Geräts.'); }
   },
   reset(really) {
-    if (really === true) { S = fresh(); UI.resetAsk = false; toast('Spielstand zurückgesetzt.'); render(); return; }
+    if (really === true) { S = fresh(); UI.resetAsk = false; toast('Spielstand gelöscht.'); render(); return; }
     UI.resetAsk = really === undefined; render();
   }
 };
@@ -660,7 +796,7 @@ function learnQ(id) {
 document.addEventListener('click', e => {
   const t = e.target.closest('.w'); if (!t || t.classList.contains('nog')) return;
   const word = t.dataset.w, g = gloss(word);
-  toast(`<b>${esc(word.replace(/[¡!¿?.,;:]/g, ''))}</b> – ${esc(g)}`); speak(norm(word));
+  toast(`<b>${esc(word.replace(/[¡!¿?.,;:]/g, ''))}</b> = ${esc(g)}`); speak(norm(word));
 });
 
 // ---------- Chef-Knopf ----------
@@ -683,7 +819,7 @@ function toggleBoss() {
 }
 document.getElementById('boss').addEventListener('click', toggleBoss);
 document.addEventListener('keydown', e => { if (e.key === 'Escape') toggleBoss(); });
-document.addEventListener('visibilitychange', save);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') save(); });
 
 render();
 })();
