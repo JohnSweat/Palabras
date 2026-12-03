@@ -8,6 +8,52 @@
 // =====================================================================
 window.CONTENT = {
 
+  // Herkunft der Gestaltung je Bereich (wird im Spiel unten auf jeder Seite angezeigt)
+  themes: {
+    otomi: { title: 'Tenango-Stickerei der Otomí', where: 'Tenango de Doria, Bundesstaat Hidalgo, Mexiko',
+      facts: [
+        'Die Otomí (in ihrer Sprache u. a. Hñähñu) gehören zu den größeren indigenen Völkern Mexikos und leben heute verstreut in mehreren Bundesstaaten.',
+        'Der Tenango-Stil entstand in den 1960er-Jahren: Eine schwere Dürre zerstörte die Ernten, und die Frauen suchten mit Stickereien ein neues Einkommen.',
+        'Typisch sind dicht gedrängte Tiere und Pflanzen der Gegend, etwa Hühner, Hunde, Vögel, Hasen und Blumen, in leuchtenden Garnfarben. Der Überlieferung nach gehen die Motive auf Felsmalereien nahe San Nicolás zurück.'
+      ],
+      why: 'Passt zum Dorf: Die Stickereien zeigen das Leben, die Tiere und Pflanzen rund um die Dörfer.' },
+    mixteca: { title: 'Bilderhandschriften der Mixteken', where: 'Mixteca, vor allem Oaxaca, Mexiko',
+      facts: [
+        'Die Mixteken nennen sich selbst Ñuu Savi, das Volk aus dem Land des Regens.',
+        'Ihre Codices sind Faltbücher aus zusammengeklebten Hirschlederstreifen, mit einer dünnen Gipsschicht grundiert und beidseitig bemalt. Sie erzählen von Göttern, der Entstehung der Welt und den Stammbäumen der Herrscherfamilien.',
+        'Einer der wichtigsten liegt in Wien: Der Codex Vindobonensis Mexicanus I gehört der Österreichischen Nationalbibliothek. Er hat 52 gefaltete Seiten und kam 1519 über Cortés an den Hof Karls V.'
+      ],
+      why: 'Passt zum Zauberbuch: ein gemaltes Buch voller Zeichen, das man erst lesen lernen muss.' },
+    maya: { title: 'Xibalbá, die Unterwelt der Maya', where: 'K’iche’-Maya, Hochland von Guatemala; Farben der Maya-Wandmalerei in Mexiko und Guatemala',
+      facts: [
+        'Im Popol Vuh, der heiligen Erzählung der K’iche’-Maya, ist Xibalbá eine Stadt unter der Erde voller Prüfungen und Fallen. Der Name wird oft als „Ort des Schreckens“ übersetzt.',
+        'Die Heldenzwillinge Hunahpú und Xbalanqué überstehen dort die Häuser der Dunkelheit, der Messer, der Kälte, der Jaguare, des Feuers und der Fledermäuse und besiegen die Herren der Unterwelt beim Ballspiel.',
+        'Das Türkis stammt vom Maya-Blau: einem Pigment aus Indigo und dem Tonmineral Palygorskit, so beständig, dass es auf Wandmalereien Jahrhunderte überdauert hat.'
+      ],
+      why: 'Passt zum Dungeon: Jedes Stockwerk ist ein Haus voller Prüfungen, und wer klug ist, kommt durch.' },
+    guna: { title: 'Molas der Guna', where: 'Guna Yala (San-Blas-Inseln), Panama',
+      facts: [
+        'Molas sind farbige Stoffbilder, die Guna-Frauen vorn und hinten auf ihre Blusen nähen. Das Wort bezeichnet auch die Bluse selbst.',
+        'Die Technik heißt umgekehrte Applikation: Zwei bis sieben Lagen Baumwollstoff werden aufeinandergenäht, dann werden die oberen Lagen aufgeschnitten, bis die Farben darunter sichtbar werden. Ein einzelnes Feld kann bis zu 80 Stunden Arbeit bedeuten.',
+        'Als Panamas Regierung 1918 die traditionelle Kleidung verbieten wollte, trugen die Guna ihre Molas aus Protest. 1925 erhielten sie Autonomie, auch über ihre Kultur und Kleidung.'
+      ],
+      why: 'Passt zum Lernen: Wie bei einer Mola kommt Schicht für Schicht zum Vorschein, was darunter liegt.' },
+    inca: { title: 'Tocapu der Inka', where: 'Inka-Reich (Tawantinsuyu) in den Anden, Zentrum im heutigen Peru',
+      facts: [
+        'Tocapu sind fast quadratische Felder mit geometrischen Mustern, eingewebt in Textilien, besonders in die Kleidung der Herrscher.',
+        'Ob sie eine Art Schrift waren, ist bis heute umstritten. Mehrere Forschende sehen darin ein Zeichensystem, entziffert ist es nicht.',
+        'Zahlen und Berichte hielten die Inka mit Khipu fest, Schnüren mit Knoten.'
+      ],
+      why: 'Passt zur Grammatik: Regeln sind ein Raster aus Bausteinen, wie die Felder der Tocapu.' },
+    mapuche: { title: 'Webkunst der Mapuche', where: 'Süden Chiles und Argentiniens',
+      facts: [
+        'Mapuche bedeutet „Volk der Erde“ (mapu = Erde, che = Menschen). Ihre Sprache heißt Mapudungun.',
+        'Gewebt wird traditionell von Frauen am Witral, dem Mapuche-Webstuhl. Das Können wird in den Familien weitergegeben.',
+        'Die geometrischen Motive stehen für Pflanzen, Tiere und Naturkräfte wie Feuer oder Regen. Funde belegen aufwendige Webtechniken schon um 1300 bis 1350.'
+      ],
+      why: 'Passt zu den Einstellungen: klare Formen, wenige Farben, nichts lenkt ab.' }
+  },
+
   // Gebäude = Lernkapitel. Reihenfolge = Freischalt-Reihenfolge.
   groups: [
     { id: 'casa',     es: 'La Casa',     de: 'Das Haus',     emoji: '🏠', cost: 0,
@@ -21,16 +67,18 @@ window.CONTENT = {
   ],
 
   // type: noun | verb | adj | pron | num | other
+  // img: ein Emoji ODER eine Szene { m: Hauptmotiv, c: blasser Vergleich, small: Hauptmotiv klein zeigen,
+  //      bg: 'day' | 'night' (Himmel als Hintergrund), top: Gegenstand über dem Hauptmotiv }
   // art = Artikel (nur Nomen), g = grammatisches Geschlecht, pl = Plural, fem = weibliche Form
   words: [
     // ---------- CASA ----------
-    { id: 'hombre', group: 'casa', type: 'noun', art: 'el', g: 'm', es: 'hombre', pl: 'hombres', de: 'Mann', img: '👨',
+    { id: 'hombre', group: 'casa', type: 'noun', art: 'el', g: 'm', es: 'hombre', pl: 'hombres', de: 'Mann', img: { m: '👨', c: '👦' },
       ex: 'El hombre es grande.', exDe: 'Der Mann ist groß.' },
-    { id: 'mujer', group: 'casa', type: 'noun', art: 'la', g: 'f', es: 'mujer', pl: 'mujeres', de: 'Frau', img: '👩',
+    { id: 'mujer', group: 'casa', type: 'noun', art: 'la', g: 'f', es: 'mujer', pl: 'mujeres', de: 'Frau', img: { m: '👩', c: '👧' },
       ex: 'La mujer no es un gato.', exDe: 'Die Frau ist keine Katze.' },
-    { id: 'nino', group: 'casa', type: 'noun', art: 'el', g: 'm', es: 'niño', pl: 'niños', de: 'Junge / Kind', img: '👦',
+    { id: 'nino', group: 'casa', type: 'noun', art: 'el', g: 'm', es: 'niño', pl: 'niños', de: 'Junge / Kind', img: { m: '👦', c: '👨', small: true },
       ex: 'El niño es Pablo.', exDe: 'Der Junge ist Pablo.', note: 'Plural „los niños“ = die Kinder (auch gemischt).' },
-    { id: 'nina', group: 'casa', type: 'noun', art: 'la', g: 'f', es: 'niña', pl: 'niñas', de: 'Mädchen', img: '👧',
+    { id: 'nina', group: 'casa', type: 'noun', art: 'la', g: 'f', es: 'niña', pl: 'niñas', de: 'Mädchen', img: { m: '👧', c: '👩', small: true },
       ex: 'La niña tiene un perro.', exDe: 'Das Mädchen hat einen Hund.' },
     { id: 'perro', group: 'casa', type: 'noun', art: 'el', g: 'm', es: 'perro', pl: 'perros', de: 'Hund', img: '🐕',
       ex: 'El perro es pequeño.', exDe: 'Der Hund ist klein.' },
@@ -46,9 +94,9 @@ window.CONTENT = {
       ex: 'Yo tengo un libro.', exDe: 'Ich habe ein Buch.' },
     { id: 'yo', group: 'casa', type: 'pron', es: 'yo', de: 'ich', img: '🙋',
       ex: 'Yo soy Pablo.', exDe: 'Ich bin Pablo.', note: 'Wird oft weggelassen, weil die Verbform die Person zeigt: „Soy Pablo.“' },
-    { id: 'tu', group: 'casa', type: 'pron', es: 'tú', de: 'du', img: '👉',
+    { id: 'tu', group: 'casa', type: 'pron', es: 'tú', de: 'du', img: '🫵',
       ex: 'Tú eres una niña.', exDe: 'Du bist ein Mädchen.', note: 'Mit Akzent! tú = du, tu (ohne Akzent) = dein.' },
-    { id: 'ser', group: 'casa', type: 'verb', es: 'ser', de: 'sein (Identität, Eigenschaft)', img: null,
+    { id: 'ser', group: 'casa', type: 'verb', es: 'ser', de: 'sein (Identität, Eigenschaft)', img: '🟰',
       ex: 'Yo soy un hombre.', exDe: 'Ich bin ein Mann.', note: 'Formen: soy, eres, es, somos, son.' },
 
     // ---------- TABERNA ----------
@@ -68,11 +116,11 @@ window.CONTENT = {
       ex: 'El gato toma leche.', exDe: 'Die Katze trinkt Milch.', note: 'Endung -e verrät das Geschlecht nicht – mitlernen: la leche.' },
     { id: 'huevo', group: 'taberna', type: 'noun', art: 'el', g: 'm', es: 'huevo', pl: 'huevos', de: 'Ei', img: '🥚',
       ex: 'Hay dos huevos.', exDe: 'Es gibt zwei Eier.' },
-    { id: 'sopa', group: 'taberna', type: 'noun', art: 'la', g: 'f', es: 'sopa', pl: 'sopas', de: 'Suppe', img: '🍲',
+    { id: 'sopa', group: 'taberna', type: 'noun', art: 'la', g: 'f', es: 'sopa', pl: 'sopas', de: 'Suppe', img: '🥣',
       ex: 'La sopa está fría.', exDe: 'Die Suppe ist kalt.' },
     { id: 'pollo', group: 'taberna', type: 'noun', art: 'el', g: 'm', es: 'pollo', pl: 'pollos', de: 'Hähnchen', img: '🍗',
       ex: 'El pollo es rico.', exDe: 'Das Hähnchen ist lecker.' },
-    { id: 'comer', group: 'taberna', type: 'verb', es: 'comer', de: 'essen', img: '🍴',
+    { id: 'comer', group: 'taberna', type: 'verb', es: 'comer', de: 'essen', img: '🍽️',
       ex: 'El niño come pan.', exDe: 'Der Junge isst Brot.', note: 'Formen: como, comes, come, comemos, comen.' },
     { id: 'tomar', group: 'taberna', type: 'verb', es: 'tomar', de: 'trinken / nehmen', img: '🥤',
       ex: 'Yo tomo un café.', exDe: 'Ich trinke einen Kaffee.', note: 'Wörtlich „nehmen“. In Lateinamerika das übliche Wort fürs Trinken.' },
@@ -94,13 +142,13 @@ window.CONTENT = {
       ex: 'Hay cuatro huevos.', exDe: 'Es gibt vier Eier.' },
     { id: 'cinco', group: 'mercado', type: 'num', es: 'cinco', de: 'fünf', img: '5️⃣',
       ex: 'Cinco cafés, por favor.', exDe: 'Fünf Kaffee, bitte.' },
-    { id: 'grande', group: 'mercado', type: 'adj', es: 'grande', de: 'groß', img: '🐘',
+    { id: 'grande', group: 'mercado', type: 'adj', es: 'grande', de: 'groß', img: { m: '🐘', c: '🐭' },
       ex: 'El árbol es grande.', exDe: 'Der Baum ist groß.', note: 'Gleich für männlich und weiblich: el perro grande, la casa grande.' },
-    { id: 'pequeno', group: 'mercado', type: 'adj', es: 'pequeño', fem: 'pequeña', de: 'klein', img: '🐭',
+    { id: 'pequeno', group: 'mercado', type: 'adj', es: 'pequeño', fem: 'pequeña', de: 'klein', img: { m: '🐭', c: '🐘', small: true },
       ex: 'La casa es pequeña.', exDe: 'Das Haus ist klein.' },
-    { id: 'hay', group: 'mercado', type: 'other', es: 'hay', de: 'es gibt', img: null,
+    { id: 'hay', group: 'mercado', type: 'other', es: 'hay', de: 'es gibt', img: '👉🍎',
       ex: 'Hay pan y queso.', exDe: 'Es gibt Brot und Käse.', note: 'Gesprochen wie „ai“. Gleich für Singular und Plural.' },
-    { id: 'tener', group: 'mercado', type: 'verb', es: 'tener', de: 'haben', img: null,
+    { id: 'tener', group: 'mercado', type: 'verb', es: 'tener', de: 'haben', img: { m: '🤲', top: '🍎' },
       ex: 'Yo tengo dos perros.', exDe: 'Ich habe zwei Hunde.', note: 'Unregelmäßig: tengo, tienes, tiene, tenemos, tienen.' },
     { id: 'comprar', group: 'mercado', type: 'verb', es: 'comprar', de: 'kaufen', img: '🛒',
       ex: 'La mujer compra queso.', exDe: 'Die Frau kauft Käse.', note: 'Regelmäßiges -ar-Verb: compro, compras, compra, compramos, compran.' },
@@ -120,11 +168,11 @@ window.CONTENT = {
       ex: 'El gato está en el árbol.', exDe: 'Die Katze ist auf dem Baum.', note: 'Akzent auf dem á.' },
     { id: 'luz', group: 'herreria', type: 'noun', art: 'la', g: 'f', es: 'luz', pl: 'luces', de: 'Licht', img: '💡',
       ex: 'No hay luz.', exDe: 'Es gibt kein Licht.', note: 'Plural: las luces (z wird zu c).' },
-    { id: 'noche', group: 'herreria', type: 'noun', art: 'la', g: 'f', es: 'noche', pl: 'noches', de: 'Nacht', img: '🌙',
+    { id: 'noche', group: 'herreria', type: 'noun', art: 'la', g: 'f', es: 'noche', pl: 'noches', de: 'Nacht', img: { m: '🌙', c: '🏠', bg: 'night' },
       ex: 'Es de noche.', exDe: 'Es ist Nacht.', note: '„¡Buenas noches!“ = Guten Abend / Gute Nacht.' },
-    { id: 'dia', group: 'herreria', type: 'noun', art: 'el', g: 'm', es: 'día', pl: 'días', de: 'Tag', img: '☀️',
+    { id: 'dia', group: 'herreria', type: 'noun', art: 'el', g: 'm', es: 'día', pl: 'días', de: 'Tag', img: { m: '☀️', c: '🏠', bg: 'day' },
       ex: 'Es de día.', exDe: 'Es ist Tag.', note: 'Männlich, obwohl es auf -a endet: el día. „¡Buenos días!“ = Guten Morgen.' },
-    { id: 'estar', group: 'herreria', type: 'verb', es: 'estar', de: 'sein (Ort, Zustand)', img: null,
+    { id: 'estar', group: 'herreria', type: 'verb', es: 'estar', de: 'sein (Ort, Zustand)', img: '📍',
       ex: 'Yo estoy en la casa.', exDe: 'Ich bin im Haus.', note: 'Formen: estoy, estás, está, estamos, están.' },
     { id: 'bueno', group: 'herreria', type: 'adj', es: 'bueno', fem: 'buena', de: 'gut', img: '👍',
       ex: 'El pan es bueno.', exDe: 'Das Brot ist gut.', note: 'Vor männlichen Nomen wird bueno zu buen: un buen día.' },

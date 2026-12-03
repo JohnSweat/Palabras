@@ -6,67 +6,109 @@
 <title>Palabras – Spanisch-Dungeon</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,500;0,700;0,800;1,500&family=Alegreya+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,500;0,700;0,800;1,500&family=Alegreya+Sans:wght@400;500;700;800&family=Noto+Color+Emoji&display=swap" rel="stylesheet">
 <style>
 /* Palabras – Gestaltung
-   Idee: Wörter sind Lotería-Karten (mexikanisches Bildkartenspiel).
-   Spanisch steht immer in der Serifenschrift (Alegreya), Deutsch und Bedienung in der Sans (Alegreya Sans).
-   Farben: Nachtblau (Dungeon), Rosa mexicano (aktive Auswahl, Hauptaktion), Cempasúchil-Gelb (Gold), Talavera-Blau (Kartenrücken). */
+   Wörter sind Lotería-Karten. Spanisch steht immer in der Serifenschrift (Alegreya), Deutsch und Bedienung in der Sans (Alegreya Sans).
+   Jeder Bereich trägt die Farben einer indigenen Kunsttradition (Details in content.js → themes):
+   Dorf = Otomí-Tenango (Mexiko) · Zauberbuch = Mixtekische Codices (Mexiko) · Dungeon = Maya, Xibalbá (Mexiko/Guatemala)
+   Lernen = Guna-Molas (Panama) · Grammatik = Inka-Tocapu (Peru) · Einstellungen = Mapuche-Weberei (Chile/Argentinien)
+   Emojis kommen einheitlich aus Noto Color Emoji, damit sie auf jedem Gerät gleich aussehen. */
 :root{
-  --noche:#151C40; --noche2:#1E2756; --noche3:#28326B; --linea:#35418A;
-  --rosa:#E4007C; --rosa-d:#B30062; --oro:#F5A623; --azulejo:#2D4BA0;
-  --papel:#F3ECDC; --tinta:#231F1A; --nopal:#3FA66A; --chile:#E5483D;
-  --txt:#EEF0FA; --mute:#A6ADD3;
   --serif:"Alegreya",Georgia,"Times New Roman",serif;
   --sans:"Alegreya Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --emoji:"Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif;
 }
+/* Dorf: Tenango-Stickerei der Otomí – bunte Garne auf weißem Stoff */
+body[data-theme="otomi"]{--bg:#FBF9F4;--s1:#FFFFFF;--s2:#F2EDE3;--line:#E0D7C6;--txt:#2B2238;--mute:#6E6480;
+  --accent:#D6246E;--onaccent:#fff;--nav:#D6246E;--onnav:#fff;--accent2:#00A19A;--gold:#E39B12;--good:#2E9B4F;--bad:#D63B2F;
+  --cardface:#FFFFFF;--cardink:#2B2238;--paper:#FFFFFF;--paperink:#2B2238;--input:#FFFFFF;
+  --band:linear-gradient(90deg,#D6246E 0 16.6%,#F28C28 0 33.3%,#E8C21E 0 50%,#2E9B4F 0 66.6%,#00A19A 0 83.3%,#6A3D9A 0);--bandh:8px}
+/* Zauberbuch: Mixtekische Codices – Hirschleder mit Gipsgrund, rote Leselinien */
+body[data-theme="mixteca"]{--bg:#EFE4C8;--s1:#F7EFDA;--s2:#E6D7B4;--line:#C9B184;--txt:#231A12;--mute:#6B5A43;
+  --accent:#B3262E;--onaccent:#fff;--nav:#B3262E;--onnav:#fff;--accent2:#2C7DA0;--gold:#C98A17;--good:#4E8A3A;--bad:#B3262E;
+  --cardface:#FBF5E6;--cardink:#231A12;--paper:#FBF5E6;--paperink:#231A12;--input:#FBF5E6;
+  --band:linear-gradient(#B3262E 0 3px,transparent 3px 6px,#B3262E 6px 9px);--bandh:9px}
+/* Dungeon: Xibalbá der Maya – Stein, Maya-Blau, Hämatitrot, Ocker, Jade */
+body[data-theme="maya"]{--bg:#1E1611;--s1:#2A1F18;--s2:#362920;--line:#4F3B2D;--txt:#F2E6D2;--mute:#B9A58B;
+  --accent:#2F9CB8;--onaccent:#fff;--nav:#2F9CB8;--onnav:#fff;--accent2:#B23A2E;--gold:#D9A441;--good:#3FA27A;--bad:#D2473A;
+  --cardface:#EADCC2;--cardink:#1E1611;--paper:#EADCC2;--paperink:#1E1611;--input:#140E0B;
+  --band:repeating-linear-gradient(90deg,#2F9CB8 0 26px,#1E1611 26px 30px,#B23A2E 30px 56px,#1E1611 56px 60px,#D9A441 60px 86px,#1E1611 86px 90px);--bandh:10px}
+/* Lernen: Molas der Guna – Stofflagen in Rot, Orange, Schwarz, Blau */
+body[data-theme="guna"]{--bg:#1A1012;--s1:#2B1519;--s2:#3A1C22;--line:#6E2230;--txt:#FFF3E6;--mute:#DDBDAC;
+  --accent:#F37021;--onaccent:#1A1012;--nav:#C8102E;--onnav:#fff;--accent2:#1E5AA8;--gold:#FFC72C;--good:#3DAA5C;--bad:#FF5A3C;
+  --cardface:#FFF3E6;--cardink:#1A1012;--paper:#FFF3E6;--paperink:#1A1012;--input:#120A0C;
+  --band:linear-gradient(#C8102E 0 3px,#111 3px 6px,#F37021 6px 9px,#111 9px 12px,#1E5AA8 12px 15px);--bandh:15px}
+/* Grammatik: Tocapu der Inka – quadratische Felder, Cochenille-Rot, Gelb, Naturwolle */
+body[data-theme="inca"]{--bg:#2A1210;--s1:#3A1A16;--s2:#4A231D;--line:#6B3328;--txt:#F6EADB;--mute:#D3B6A1;
+  --accent:#E3A82B;--onaccent:#2A1210;--nav:#E3A82B;--onnav:#2A1210;--accent2:#A6192E;--gold:#E3A82B;--good:#6FB287;--bad:#E0533F;
+  --cardface:#F2E6D0;--cardink:#2A1210;--paper:#F2E6D0;--paperink:#2A1210;--input:#1E0C0A;
+  --band:conic-gradient(#F2E6D0 25%,#A6192E 0 50%,#E3A82B 0 75%,#111 0) 0 0/16px 16px;--bandh:16px}
+/* Einstellungen: Weberei der Mapuche – Schwarz, Weiß, Rot */
+body[data-theme="mapuche"]{--bg:#F4F2EE;--s1:#FFFFFF;--s2:#E9E6E0;--line:#CFCAC0;--txt:#151515;--mute:#5E5A55;
+  --accent:#B22222;--onaccent:#fff;--nav:#151515;--onnav:#fff;--accent2:#151515;--gold:#B8841A;--good:#2F7D4E;--bad:#B22222;
+  --cardface:#FFFFFF;--cardink:#151515;--paper:#FFFFFF;--paperink:#151515;--input:#FFFFFF;
+  --band:linear-gradient(135deg,#B22222 25%,transparent 25%) -8px 0/16px 16px,linear-gradient(225deg,#B22222 25%,transparent 25%) -8px 0/16px 16px,linear-gradient(315deg,#B22222 25%,transparent 25%) 0 0/16px 16px,linear-gradient(45deg,#B22222 25%,transparent 25%) 0 0/16px 16px,#151515;--bandh:16px}
+
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--noche);color:var(--txt);font:17px/1.5 var(--sans)}
+html,body{margin:0}
+body{background:var(--bg);color:var(--txt);font:17px/1.5 var(--sans);transition:background-color .25s}
 #app{max-width:760px;margin:0 auto;padding:0 16px 96px}
-button{font:inherit;color:inherit;background:var(--noche2);border:2px solid var(--linea);border-radius:12px;padding:10px 14px;cursor:pointer;min-height:46px}
+button{font:inherit;color:inherit;background:var(--s1);border:2px solid var(--line);border-radius:12px;padding:10px 14px;cursor:pointer;min-height:46px}
 button:hover:not(:disabled){border-color:var(--mute)}
 button:disabled{opacity:.4;cursor:default}
-button:focus-visible,input:focus-visible,textarea:focus-visible,.lot:focus-visible{outline:3px solid var(--oro);outline-offset:2px}
-.primary{background:var(--rosa);border-color:var(--rosa);color:#fff;font-weight:700}
-.primary:hover:not(:disabled){background:var(--rosa-d);border-color:var(--rosa-d)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,.lot:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.primary{background:var(--accent);border-color:var(--accent);color:var(--onaccent);font-weight:700}
+.primary:hover:not(:disabled){filter:brightness(.92);border-color:var(--accent)}
 .wide{width:100%}
-input,textarea{font:inherit;color:var(--txt);background:#0F1533;border:2px solid var(--linea);border-radius:12px;padding:10px 12px;width:100%}
+input,textarea{font:inherit;color:var(--txt);background:var(--input);border:2px solid var(--line);border-radius:12px;padding:10px 12px;width:100%}
 textarea{min-height:88px;font-size:12px}
 p{margin:.4em 0}
 .es{font-family:var(--serif)}
-.mute{color:var(--mute)}.small{font-size:.86em}.center{text-align:center}.ok{color:var(--nopal);font-weight:700}
+.mute{color:var(--mute)}.small{font-size:.86em}.center{text-align:center}.ok{color:var(--good);font-weight:700}
 h1{font:800 2em/1.1 var(--serif);margin:.15em 0 .25em}
 h2{font:700 1.3em/1.2 var(--serif);margin:1.4em 0 .5em}
-table{border-collapse:collapse;margin:.5em 0}td,th{border:1px solid #c9b98f;padding:4px 10px;text-align:left}
+table{border-collapse:collapse;margin:.5em 0}td,th{border:1px solid color-mix(in srgb,var(--paperink) 25%,transparent);padding:4px 10px;text-align:left}
 
 /* Kopfzeile + Hauptmenü */
-.top{position:sticky;top:0;z-index:5;background:var(--noche);padding:10px 0 0}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 0}
 .toprow{display:flex;align-items:center;gap:8px;min-height:44px}
-.brand{font:800 1.35em var(--serif);letter-spacing:.01em}
-.back{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;background:var(--noche2);border:2px solid var(--linea);border-radius:99px;padding:6px 16px 6px 12px;min-height:42px;font-weight:700;margin-bottom:6px}
+.brand{font:800 1.35em var(--serif)}
 .stats{flex:1;display:flex;justify-content:center;gap:12px;white-space:nowrap;font-weight:700;font-size:.95em}
 .icons{display:flex}.ico{background:transparent;border:0;padding:6px 7px;min-height:40px;font-size:1.1em;border-radius:10px}
-.nav{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:10px 0 14px;border-bottom:2px solid var(--linea)}
+.nav{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:10px 0 12px}
 .nav button{display:flex;align-items:center;justify-content:center;gap:8px;font-weight:800;font-size:1.02em;padding:10px 6px;position:relative}
-.nav .ni{font-size:1.3em}
-.nav button.on{background:var(--rosa);border-color:var(--rosa);color:#fff}
-.nav .dot{position:absolute;top:6px;right:8px;width:9px;height:9px;border-radius:50%;background:var(--oro)}
+.nav .ni{font-size:1.3em;font-family:var(--emoji)}
+.nav button.on{background:var(--nav);border-color:var(--nav);color:var(--onnav)}
+.nav .dot{position:absolute;top:6px;right:8px;width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 2px var(--bg)}
+.band{height:var(--bandh);background:var(--band);border-radius:3px}
 @media (max-width:460px){.nav button{flex-direction:column;gap:0;font-size:.92em}.stats{gap:8px;font-size:.88em}.brand{font-size:1.15em}}
 main{padding-top:14px}
+.back{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;background:var(--s1);border:2px solid var(--line);border-radius:99px;padding:6px 16px 6px 12px;min-height:42px;font-weight:700;margin-bottom:6px}
+
+/* Bilder: einheitliche Emoji-Schrift, Szenen für abstrakte Wörter */
+.scene{display:inline-flex;align-items:flex-end;justify-content:center;gap:.04em;line-height:1;font-family:var(--emoji)}
+.scene .sc{font-size:.45em;opacity:.4}
+.scene.small .sm{font-size:.5em}.scene.small .sc{font-size:1em;opacity:.3}
+.scene.stack{flex-direction:column;align-items:center}.scene .st{font-size:.55em;margin-bottom:-.12em}
+.scene.day,.scene.night{padding:.14em .22em;border-radius:.2em;gap:.1em}
+.scene.day{background:#BFE6FA}.scene.night{background:#1B2350}.scene.day .sc,.scene.night .sc{opacity:.9;filter:none;font-size:.6em}
 
 /* Lotería-Karten */
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:12px}
-.lot{position:relative;display:flex;flex-direction:column;aspect-ratio:3/4;background:var(--papel);color:var(--tinta);border:3px solid var(--tinta);border-radius:7px;box-shadow:inset 0 0 0 3px var(--papel),inset 0 0 0 5px var(--tinta);padding:6px;cursor:pointer;font-size:1em;min-height:0;text-align:center}
+.lot{position:relative;display:flex;flex-direction:column;aspect-ratio:3/4;background:var(--cardface);color:var(--cardink);border:3px solid var(--cardink);border-radius:7px;box-shadow:inset 0 0 0 3px var(--cardface),inset 0 0 0 5px var(--cardink);padding:6px;cursor:pointer;font-size:1em;min-height:0;text-align:center}
 .lot .ln{position:absolute;top:7px;left:10px;font:700 .8em var(--serif)}
 .lot .lp{flex:1;display:flex;align-items:center;justify-content:center;font-size:2.3em;line-height:1}
-.lot .lname{font:700 .98em/1.1 var(--serif);border-top:2px solid var(--tinta);padding:5px 2px 3px;overflow-wrap:anywhere}
+.lot .lname{font:700 .98em/1.1 var(--serif);border-top:2px solid var(--cardink);padding:5px 2px 3px;overflow-wrap:anywhere}
 .lot .pips{display:flex;gap:3px;justify-content:center;padding:2px 0 3px}
-.pip{width:7px;height:7px;border-radius:50%;border:1.5px solid var(--tinta)}.pip.on{background:var(--rosa);border-color:var(--rosa)}
-.lot.due::after{content:"";position:absolute;top:8px;right:9px;width:11px;height:11px;border-radius:50%;background:var(--chile);box-shadow:0 0 0 2px var(--papel)}
-.lot.back{cursor:default;background:radial-gradient(circle,var(--azulejo) 26%,transparent 27%) 0 0/22px 22px,radial-gradient(circle,var(--oro) 13%,transparent 14%) 11px 11px/22px 22px,var(--papel)}
-.lot.big{width:min(250px,68vw);margin:0 auto;font-size:1.75em;cursor:default;animation:flip .38s ease-out}
+.pip{width:7px;height:7px;border-radius:50%;border:1.5px solid var(--cardink)}.pip.on{background:var(--accent);border-color:var(--accent)}
+.lot.due::after{content:"";position:absolute;top:8px;right:9px;width:11px;height:11px;border-radius:50%;background:var(--bad);box-shadow:0 0 0 2px var(--cardface)}
+.lot.back{cursor:default;background:radial-gradient(circle,var(--accent2) 26%,transparent 27%) 0 0/22px 22px,radial-gradient(circle,var(--gold) 13%,transparent 14%) 11px 11px/22px 22px,var(--cardface)}
+.lot.big{width:min(240px,62vw);margin:0 auto;font-size:1.75em;cursor:default;animation:flip .38s ease-out}
 .lot.big .lp{font-size:2.6em}
 @keyframes flip{from{transform:perspective(600px) rotateY(80deg);opacity:.2}to{transform:none;opacity:1}}
+/* Lernen: Karte als Mola – Stofflagen um die Karte */
+body[data-theme="guna"] .lot.big{margin:30px auto 34px;box-shadow:inset 0 0 0 3px var(--cardface),inset 0 0 0 5px var(--cardink),0 0 0 7px #C8102E,0 0 0 13px #111,0 0 0 19px #F37021,0 0 0 25px #1E5AA8}
 .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:.86em;color:var(--mute);margin:6px 0 4px;align-items:center}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
 
@@ -75,90 +117,100 @@ main{padding-top:14px}
 .hero .sub{color:var(--mute);margin-top:0}
 .menu{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
 .mt{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:16px;border-radius:18px;min-height:128px}
-.mt .mi{font-size:2.1em;line-height:1.1;margin-bottom:6px}.mt b{font-size:1.15em}
+.mt .mi{font-size:2.1em;line-height:1.1;margin-bottom:6px;font-family:var(--emoji)}.mt b{font-size:1.15em}
 .mt span{font-size:.9em;opacity:.85}
-.hint{background:var(--noche2);border-left:4px solid var(--oro);padding:10px 14px;border-radius:0 10px 10px 0;margin:10px 0}
+.hint{background:var(--s1);border-left:4px solid var(--gold);padding:10px 14px;border-radius:0 10px 10px 0;margin:10px 0}
 .blds{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.bld{display:flex;flex-direction:column;gap:4px;background:var(--noche2);border:2px solid var(--linea);border-radius:16px;padding:14px}
+.bld{display:flex;flex-direction:column;gap:4px;background:var(--s1);border:2px solid var(--line);border-radius:16px;padding:14px}
 .bld.locked{border-style:dashed;background:transparent}
-.bld .be{font-size:1.9em;line-height:1}.bld .bn{font:700 1.15em var(--serif)}
+.bld .be{font-size:1.9em;line-height:1;font-family:var(--emoji)}.bld .bn{font:700 1.15em var(--serif)}
 .bld .act{margin-top:auto;padding-top:8px}
 .bld .act button{width:100%;min-height:42px;padding:8px}
 @media (max-width:460px){.blds{grid-template-columns:1fr}.bld{flex-direction:row;flex-wrap:wrap;align-items:center;gap:4px 12px}.bld .act{width:100%}}
 
-/* Tabs */
-.seg{display:inline-flex;background:var(--noche2);border:2px solid var(--linea);border-radius:99px;padding:3px;margin:4px 0 14px}
+/* Tabs und Listen */
+.seg{display:inline-flex;background:var(--s1);border:2px solid var(--line);border-radius:99px;padding:3px;margin:4px 0 14px}
 .seg button{border:0;border-radius:99px;min-height:38px;padding:6px 18px;background:transparent;font-weight:700}
-.seg button.on{background:var(--txt);color:var(--noche)}
+.seg button.on{background:var(--txt);color:var(--bg)}
 .rows{display:grid;gap:10px}
-.srow{display:flex;align-items:center;gap:12px;background:var(--noche2);border:2px solid var(--linea);border-radius:14px;padding:12px 14px;text-align:left;width:100%}
+.srow{display:flex;align-items:center;gap:12px;background:var(--s1);border:2px solid var(--line);border-radius:14px;padding:12px 14px;text-align:left;width:100%}
 .srow .si{font-size:1.5em}.srow .st{flex:1}.srow b{font:700 1.08em var(--serif)}
-.srow.locked{opacity:.45;cursor:default;border-style:dashed;background:transparent}
+.srow.locked{opacity:.5;cursor:default;border-style:dashed;background:transparent}
 .chip{border-radius:99px;padding:2px 10px;font-size:.8em;font-weight:700;white-space:nowrap}
-.chip.new{background:var(--rosa);color:#fff}.chip.done{background:transparent;color:var(--nopal);border:2px solid var(--nopal)}
+.chip.new{background:var(--accent);color:var(--onaccent)}.chip.done{background:transparent;color:var(--good);border:2px solid var(--good)}
 
 /* Lernen */
 .learn-de{font-size:1.3em;font-weight:700;margin:14px 0 2px}
-.ex{background:var(--noche2);border-radius:12px;padding:10px 14px;margin:12px 0}
+.ex{background:var(--s1);border-radius:12px;padding:10px 14px;margin:12px 0}
 .ex .es{font-size:1.15em}
-.note{color:#E8DDBE;font-size:.95em}
+.note{font-size:.95em}
 .counter{color:var(--mute);font-weight:700}
 
 /* Dungeon */
 .runbar{display:flex;align-items:center;gap:8px;margin-bottom:10px}
 .hpbox{flex:1;min-width:0}.hpbox .small{font-weight:700}
-.hp{height:10px;background:#0E1430;border-radius:6px;overflow:hidden;margin-top:4px}.hp>i{display:block;height:100%;background:var(--chile);transition:width .3s}
-.hp.me>i{background:var(--nopal)}
+.hp{height:10px;background:color-mix(in srgb,var(--txt) 12%,transparent);border-radius:6px;overflow:hidden;margin-top:4px}.hp>i{display:block;height:100%;background:var(--bad);transition:width .3s}
+.hp.me>i{background:var(--good)}
 .runbar button{min-height:40px;padding:6px 12px;font-size:.92em}
 .path{display:flex;align-items:center;gap:4px;margin:4px 0 2px}
-.node{flex:1;height:34px;display:flex;align-items:center;justify-content:center;border-radius:8px;background:var(--noche2);font-size:.95em}
-.node.done{opacity:.3}.node.cur{background:var(--rosa)}
+.node{flex:1;height:34px;display:flex;align-items:center;justify-content:center;border-radius:8px;background:var(--s1);font-size:.95em;font-family:var(--emoji)}
+.node.done{opacity:.3}.node.cur{background:var(--accent)}
 .where{color:var(--mute);font-size:.86em;margin-bottom:10px}
 .enemy{text-align:center;padding:10px 0 4px}
-.enemy .me{font-size:3.6em;line-height:1.1}.enemy .en{font:700 1.2em var(--serif)}
+.enemy .me{font-size:3.6em;line-height:1.1;font-family:var(--emoji)}.enemy .en{font:700 1.2em var(--serif)}
 .enemy .hp{max-width:240px;margin:8px auto 0}
-.boss-tag{background:var(--chile);color:#fff;border-radius:6px;padding:1px 8px;font-size:.75em;font-weight:800;margin-left:6px;vertical-align:2px}
-.prompt{background:var(--noche2);border-radius:16px;padding:16px;margin:12px 0;text-align:center}
-.prompt .big-es{font:700 1.8em/1.2 var(--serif);color:var(--oro);margin:4px 0}
-.prompt .pic{font-size:3.2em;line-height:1.1}
+.boss-tag{background:var(--bad);color:#fff;border-radius:6px;padding:1px 8px;font-size:.75em;font-weight:800;margin-left:6px;vertical-align:2px}
+.prompt{background:var(--s1);border-radius:16px;padding:16px;margin:12px 0;text-align:center}
+.prompt .big-es{font:700 1.8em/1.2 var(--serif);color:var(--gold);margin:4px 0}
+.prompt .pic{font-size:3.2em;line-height:1.1;margin:4px 0;font-family:var(--emoji)}
 .opts{display:grid;gap:10px;grid-template-columns:1fr 1fr}.opts button{min-height:56px}
 .opts.es button{font-family:var(--serif);font-size:1.1em;font-weight:700}
 .spell{min-height:84px!important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
 .spell b{font-size:1.1em}.spell span{font-size:.82em;opacity:.85}
 .acc{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.acc button{min-height:40px;padding:4px 12px;font-family:var(--serif);font-weight:700}
 .row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px}
-.fb{border-radius:12px;padding:12px 14px;margin:12px 0;background:var(--noche2);border-left:5px solid var(--nopal)}
-.fb.wrong{border-left-color:var(--chile)}.fb p{margin:.25em 0}.fb b.es{color:var(--oro)}
+.fb{border-radius:12px;padding:12px 14px;margin:12px 0;background:var(--s1);border-left:5px solid var(--good)}
+.fb.wrong{border-left-color:var(--bad)}.fb p{margin:.25em 0}.fb b.es{color:var(--gold)}
 .tiles,.answer{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;min-height:52px;align-items:center}
-.answer{border:2px dashed var(--linea);border-radius:12px;padding:8px}
+.answer{border:2px dashed var(--line);border-radius:12px;padding:8px}
 .tile{min-height:42px;padding:6px 14px;font-family:var(--serif);font-weight:700;font-size:1.08em}
-.tile.on{background:var(--papel);color:var(--tinta);border-color:var(--papel)}.tile.used{visibility:hidden}
-.speech{background:var(--papel);color:var(--tinta);border-radius:16px;padding:12px 44px 12px 16px;position:relative;margin:12px 0}
+.tile.on{background:var(--paper);color:var(--paperink);border-color:var(--paper)}.tile.used{visibility:hidden}
+.speech{background:var(--paper);color:var(--paperink);border-radius:16px;padding:12px 44px 12px 16px;position:relative;margin:12px 0}
 .speech p{font:500 1.15em/1.4 var(--serif);margin:.2em 0}.speech .ico{position:absolute;right:6px;top:6px}
-.choice{display:flex;align-items:center;gap:10px;background:var(--noche2);border-radius:12px;padding:10px 12px;margin:8px 0}
+.choice{display:flex;align-items:center;gap:10px;background:var(--s1);border-radius:12px;padding:10px 12px;margin:8px 0}
 .choice div{flex:1;font:700 1.08em var(--serif)}
 .trans{color:var(--mute);margin:8px 0}
-.npc{text-align:center;padding-top:6px}.npc .me{font-size:3.4em;line-height:1.1}.npc b{font:700 1.15em var(--serif)}
-.door{font-size:3.2em;text-align:center;line-height:1.1;padding-top:6px}
+.npc{text-align:center;padding-top:6px}.npc .me{font-size:3.4em;line-height:1.1;font-family:var(--emoji)}.npc b{font:700 1.15em var(--serif)}
+.door{font-size:3.2em;text-align:center;line-height:1.1;padding-top:6px;font-family:var(--emoji)}
 .lobby .legendrooms{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin:12px 0;align-items:center}
-.lobby .legendrooms span:nth-child(odd){font-size:1.3em;text-align:center}
-.endbox{text-align:center;padding:20px 0}.endbox .pic{font-size:4em}
+.lobby .legendrooms span:nth-child(odd){font-size:1.3em;text-align:center;font-family:var(--emoji)}
+.endbox{text-align:center;padding:20px 0}.endbox .pic{font-size:4em;font-family:var(--emoji)}
 
 /* Tippbare spanische Wörter */
 .w{border-bottom:1.5px dotted currentColor;cursor:help}.w.nog{border-bottom:none;cursor:default}
 
 /* Schriftrolle */
-.scroll{background:var(--papel);color:var(--tinta);border-radius:14px;padding:16px 18px}
+.scroll{background:var(--paper);color:var(--paperink);border-radius:14px;padding:16px 18px}
 .scroll i{font-family:var(--serif);font-style:normal;font-weight:700}
 .scroll .exs p{font:500 1.15em var(--serif)}
 
-.box{background:var(--noche2);border-radius:16px;padding:16px;margin:12px 0}
+.box{background:var(--s1);border-radius:16px;padding:16px;margin:12px 0}
 .box h2{margin-top:0}
 
-.shake{animation:sh .35s}@keyframes sh{20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
-@media (prefers-reduced-motion:reduce){.lot.big,.shake{animation:none}.hp>i{transition:none}}
+/* Herkunft der Gestaltung */
+.kultur{margin-top:34px;border-top:2px solid var(--line);padding-top:12px;font-size:.92em}
+.kultur summary{cursor:pointer;font-weight:700;list-style:none;display:flex;gap:8px;align-items:baseline}
+.kultur summary::-webkit-details-marker{display:none}
+.kultur summary::after{content:"Mehr erfahren";margin-left:auto;color:var(--mute);font-weight:500;font-size:.9em;white-space:nowrap}
+.kultur[open] summary::after{content:"Weniger"}
+.kultur .where{margin:2px 0 8px}
+.kultur ul{margin:8px 0;padding-left:20px}.kultur li{margin:.35em 0}
+.kultur .why{color:var(--mute);font-style:italic}
 
-#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--papel);color:var(--tinta);padding:10px 16px;border-radius:12px;max-width:92vw;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20;box-shadow:0 6px 24px rgba(0,0,0,.35)}
+.shake{animation:sh .35s}@keyframes sh{20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+@media (prefers-reduced-motion:reduce){.lot.big,.shake{animation:none}.hp>i{transition:none}body{transition:none}}
+
+#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--paper);color:var(--paperink);padding:10px 16px;border-radius:12px;max-width:92vw;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20;box-shadow:0 6px 24px rgba(0,0,0,.3);border:2px solid var(--line)}
 #toast.on{opacity:1}#toast b{font-family:var(--serif)}
 
 /* Chef-Knopf */
@@ -166,7 +218,7 @@ main{padding-top:14px}
 #boss.on{display:block}
 #boss .xbar{background:#217346;color:#fff;padding:6px 10px;font-weight:600}
 #boss .xtool{background:#f3f3f3;border-bottom:1px solid #d0d0d0;padding:5px 10px;color:#444}
-#boss table{border-collapse:collapse;margin:0}#boss td,#boss th{border:1px solid #d9d9d9;padding:2px 8px;min-width:78px;text-align:right;white-space:nowrap}
+#boss table{border-collapse:collapse;margin:0}#boss td,#boss th{border:1px solid #d9d9d9;padding:2px 8px;min-width:78px;text-align:right;white-space:nowrap;color:#222}
 #boss th{background:#f2f2f2;color:#555;font-weight:normal;text-align:center}#boss td.l{text-align:left}
 </style>
 </head>
@@ -405,7 +457,7 @@ function header() {
   return `<div class="top"><div class="toprow">${left}
 <div class="stats"><span title="Gold">🪙 ${S.oro}${runOro}</span><span title="Leben">❤️ ${S.hp}/${S.maxHp}</span><span title="Heiltränke">🧪 ${S.potions}</span></div>
 <div class="icons"><button class="ico" title="Ton an/aus" aria-label="Ton an oder aus" onclick="A.sound()">${S.sound ? '🔊' : '🔇'}</button><button class="ico" title="Einstellungen" aria-label="Einstellungen" onclick="A.go('settings')">⚙️</button><button class="ico" title="Chef-Knopf (Esc)" aria-label="Chef-Knopf" onclick="A.boss()">📊</button></div></div>
-<nav class="nav">${nav}</nav></div>`;
+<nav class="nav">${nav}</nav><div class="band" aria-hidden="true"></div></div>`;
 }
 function hpBar(v, max, me) { return `<div class="hp ${me ? 'me' : ''}"><i style="width:${Math.round(100 * v / max)}%"></i></div>`; }
 function pips(id) { const b = S.words[id] ? S.words[id].box : 1; let h = ''; for (let i = 2; i <= MAXBOX; i++) h += `<span class="pip ${b >= i ? 'on' : ''}"></span>`; return `<div class="pips" title="Stärke ${b - 1} von ${MAXBOX - 1}">${h}</div>`; }
@@ -414,7 +466,24 @@ function card(w, opts) {
   if (opts.back) return `<div class="lot back" aria-label="Noch nicht gelernt"></div>`;
   const name = cap(w.art ? w.art + ' ' + w.es : w.es + (w.fem ? ' / ' + w.fem : ''));
   return `<div class="lot ${opts.big ? 'big' : ''} ${!opts.big && isDue(w.id) ? 'due' : ''}" ${opts.big ? '' : `role="button" tabindex="0" onclick="A.cardTap('${w.id}')" onkeydown="if(event.key==='Enter')A.cardTap('${w.id}')"`}>
-<span class="ln">${w.no}</span><div class="lp">${w.img || '✨'}</div><div class="lname">${esc(name)}</div>${opts.big ? '' : pips(w.id)}</div>`;
+<span class="ln">${w.no}</span><div class="lp">${pic(w)}</div><div class="lname">${esc(name)}</div>${opts.big ? '' : pips(w.id)}</div>`;
+}
+// Bild eines Wortes: einfaches Emoji oder Szene (Hauptmotiv + blasser Vergleich, Hintergrund, Gegenstand darüber)
+function pic(w) {
+  const im = w.img;
+  if (!im) return '<span class="scene"><span class="sm">✨</span></span>';
+  if (typeof im === 'string') return `<span class="scene" aria-hidden="true"><span class="sm">${im}</span></span>`;
+  const cls = ['scene', im.small ? 'small' : '', im.bg || '', im.top ? 'stack' : ''].join(' ');
+  const inner = im.top ? `<span class="st">${im.top}</span><span class="sm">${im.m}</span>`
+                       : `<span class="sm">${im.m}</span>${im.c ? `<span class="sc">${im.c}</span>` : ''}`;
+  return `<span class="${cls}" aria-hidden="true">${inner}</span>`;
+}
+// Welcher Bereich trägt welches Theme
+const THEME = { village: 'otomi', book: 'mixteca', scroll: 'inca', learn: 'guna', dungeon: 'maya', settings: 'mapuche' };
+function kultur(id) {
+  const t = (C.themes || {})[id]; if (!t) return '';
+  return `<details class="kultur"><summary><span>🎨</span><span>Gestaltung: ${esc(t.title)}</span></summary>
+<p class="where">${esc(t.where)}</p><ul>${t.facts.map(f => `<li>${esc(f)}</li>`).join('')}</ul><p class="why">${esc(t.why)}</p></details>`;
 }
 function fbBox(fb) {
   return `<div class="fb ${fb.ok ? '' : 'wrong'}"><p><b>${fb.msg}</b></p>${(fb.lines || []).map(l => `<p>${l}</p>`).join('')}</div>`;
@@ -456,7 +525,7 @@ function scrBook() {
     const N = unlearned().length;
     h += N ? `<button class="primary wide" onclick="A.learnStart()">✨ ${Math.min(5, N)} neue Karten aufdecken</button>`
            : `<p class="hint">Alle Karten der gebauten Gebäude sind aufgedeckt. Baue im Dorf ein neues Gebäude für mehr Wörter.</p>`;
-    h += `<div class="legend"><span><i style="background:var(--rosa)"></i>Stärke des Zaubers</span><span><i style="background:var(--chile)"></i>Fällig zur Wiederholung</span><span>Karte antippen = anhören</span></div>`;
+    h += `<div class="legend"><span><i style="background:var(--accent)"></i>Stärke des Zaubers</span><span><i style="background:var(--bad)"></i>Fällig zur Wiederholung</span><span>Karte antippen = anhören</span></div>`;
     GROUPS.forEach(g => {
       const ws = WORDS.filter(w => w.group === g.id);
       h += `<h2>${g.emoji} ${esText(g.es)}</h2>`;
@@ -552,7 +621,7 @@ function renderQ(q) {
   let p;
   if (q.mode === 'es2de') p = `Was bedeutet …<div class="big-es">${esc(wEs(w))}</div><button class="ico" aria-label="Anhören" onclick="A.sayW('${w.id}')">🔊</button>`;
   else if (q.mode === 'audio') p = `Hör genau hin. Was bedeutet das?<div class="pic">👂</div><button onclick="A.sayW('${w.id}')">🔊 Nochmal hören</button>`;
-  else p = `<div class="pic">${w.img || ''}</div><div style="font-size:1.35em;font-weight:700">${esc(w.de)}</div>${w.img ? '' : `<span class="mute small">${{ verb: 'Verb', other: 'Ausdruck', pron: 'Pronomen', adj: 'Adjektiv', num: 'Zahl', noun: 'Nomen' }[w.type]}</span>`}`;
+  else p = `<div class="pic">${pic(w)}</div><div style="font-size:1.35em;font-weight:700">${esc(w.de)}</div>${w.type === 'noun' ? '' : `<span class="mute small">${{ verb: 'Verb', other: 'Ausdruck', pron: 'Pronomen', adj: 'Adjektiv', num: 'Zahl' }[w.type]}</span>`}`;
   if (q.mode === 'type') {
     return `<div class="prompt"><span class="mute small">Auf Spanisch tippen${w.art ? '. Mit Artikel gibt es einen kritischen Treffer.' : ''}</span>${p}</div>
 <input id="ti" class="es" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="${w.art ? 'z. B. el perro' : 'auf Spanisch'}" onkeydown="if(event.key==='Enter')A.typed()">
@@ -600,7 +669,7 @@ function scrSettings() {
 <p class="small">Code von einem anderen Gerät:</p><textarea id="imp" placeholder="Spielstand-Code hier einfügen"></textarea>
 <p><button onclick="A.importSave()">Spielstand laden</button></p></div>
 <div class="box"><h2>Neu anfangen</h2><p class="small mute">Löscht alles, auch den Lernfortschritt.</p>
-${UI.resetAsk ? '<button style="border-color:var(--chile)" onclick="A.reset(true)">⚠️ Ja, alles löschen</button> <button onclick="A.reset(false)">Abbrechen</button>' : '<button onclick="A.reset()">Spielstand löschen</button>'}</div>
+${UI.resetAsk ? '<button style="border-color:var(--bad)" onclick="A.reset(true)">⚠️ Ja, alles löschen</button> <button onclick="A.reset(false)">Abbrechen</button>' : '<button onclick="A.reset()">Spielstand löschen</button>'}</div>
 <p class="small mute">Esc oder 📊 öffnet den Chef-Knopf.</p>`;
 }
 
@@ -608,7 +677,9 @@ const SCREENS = { village: scrVillage, book: scrBook, scroll: scrScroll, learn: 
 function render() {
   const b = BACK[S.screen];
   const back = b ? `<button class="back" onclick="A.back()">‹ ${b[1]}</button>` : '';
-  app.innerHTML = header() + '<main>' + back + (SCREENS[S.screen] || scrVillage)() + '</main>';
+  const theme = THEME[S.screen] || 'otomi';
+  document.body.dataset.theme = theme;
+  app.innerHTML = header() + '<main>' + back + (SCREENS[S.screen] || scrVillage)() + kultur(theme) + '</main>';
   save();
   const ti = document.getElementById('ti'); if (ti) ti.focus();
   if (UI.autoSay) { const t = UI.autoSay; UI.autoSay = null; setTimeout(() => speak(t), 150); }
