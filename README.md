@@ -1,5 +1,7 @@
 # Palabras – Spanisch-Dungeon
 
+**▶ Jetzt spielen: https://johnsweat.github.io/Palabras/**
+
 Browserspiel zum Spanischlernen ab null. Du baust ein Dorf auf, lernst Wörter als Zauber, kämpfst rundenbasiert im Dungeon, knackst Grammatik-Rätseltüren und redest mit NPCs.
 
 - Variante: Spanisch Lateinamerika (ustedes statt vosotros)
@@ -18,7 +20,7 @@ Browserspiel zum Spanischlernen ab null. Du baust ein Dorf auf, lernst Wörter a
 1. Neues Repository anlegen (öffentlich), z. B. `palabras`.
 2. `index.html` und `content.js` hochladen (Add file → Upload files).
 3. Settings → Pages → unter „Build and deployment“ bei Source „Deploy from a branch“ wählen, Branch `main`, Ordner `/ (root)`, Save.
-4. Nach ein bis zwei Minuten läuft das Spiel unter `https://<dein-name>.github.io/palabras/`.
+4. Nach ein bis zwei Minuten läuft das Spiel unter https://johnsweat.github.io/Palabras/.
 
 ## Bedienung
 
